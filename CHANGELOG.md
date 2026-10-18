@@ -3,6 +3,16 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.6.0] - 2026-10-18
+
+### Added
+
+- `house-html` sets figures at 6.3 × 3.9 inches, as in documents, and wraps long code lines, as
+  they break in PDF. The highlight theme, `decl.xml` and the citation style already reached the web
+  page through the shared settings.
+- `house-html` sets no Bootstrap theme and no fonts, so a project keeps its own, and a note headed
+  for the blog keeps the blog's look.
+
 ## [1.5.0] - 2026-10-18
 
 ### Added

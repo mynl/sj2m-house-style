@@ -30,6 +30,8 @@ below is a default, and a project or document can override any of them.
 - **Figures.** `figures()` applies `house.mplstyle` with the target's face: STIXGeneral with stix
   math in documents, DejaVu Sans on slides, both shipped inside matplotlib. Size comes from the
   format, 6.3 × 3.9 inches in documents.
+- **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
+  lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 
 ## Python
 

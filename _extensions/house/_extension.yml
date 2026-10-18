@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.5.0
+version: 1.6.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -73,7 +73,15 @@ contributes:
         - house-common.tex
         - house.tex
 
-    html: {}
+    html:
+      # The web page takes the house's code, DecL, table and figure treatment
+      # (the theme, decl.xml and the Python side come from `common` and from
+      # house.py) and nothing else. No Bootstrap theme and no fonts: those stay
+      # with each project, so a note headed for the blog keeps the blog's look.
+      fig-width: 6.3
+      fig-height: 3.9
+      # Long code lines wrap, as they break in PDF, rather than scroll.
+      code-overflow: wrap
 
     beamer:
       pdf-engine: tectonic
