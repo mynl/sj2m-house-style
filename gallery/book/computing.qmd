@@ -30,6 +30,48 @@ for lam in (10, 100, 1000):
     print(f'{lam:>5d} {m:>8,.0f} {cv:.4f} {sk:.4f}')
 ```
 
+## The model in DecL
+
+The same book in DecL, typed as a fence and then shown from Python. The two should be colored
+identically in the PDF and on the web page, and both should match the program pasted into aLL.
+
+```decl
+# a property book, net of a per-occurrence cover
+agg Property 100 claims
+    sev lognorm 10 cv 2
+    occurrence net of 50 xs 10
+    mixed gamma 0.3
+    note{A property book, net of a per-occurrence cover.}
+
+agg Dice 2 claims
+    dsev [1 2 3] [0.5 0.3 0.2]
+    poisson
+
+distortion Price wang 0.25
+```
+
+```{python}
+#| label: decl-book-show
+from aggregate import build
+from style import show
+
+show('''
+# a property book, net of a per-occurrence cover
+agg Property 100 claims
+    sev lognorm 10 cv 2
+    occurrence net of 50 xs 10
+    mixed gamma 0.3
+    note{A property book, net of a per-occurrence cover.}
+
+agg Dice 2 claims
+    dsev [1 2 3] [0.5 0.3 0.2]
+    poisson
+
+distortion Price wang 0.25
+''')
+show(build('agg Dice 2 claims dsev [1 2 3] [0.5 0.3 0.2] poisson'), label='Dice, canonical form')
+```
+
 ## Three checks
 
 A computed distribution is checked against what is known about it before it is trusted.

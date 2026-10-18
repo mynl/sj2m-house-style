@@ -89,6 +89,47 @@ off the page.
 print('-'.join(f'{x:.3f}' for x in np.linspace(0, 1, 41)))
 ```
 
+# Programs in DecL
+
+The same models are written in DecL, the language of `aggregate` and the aggregate Loss Lab (aLL).
+A program typed into the document as a `decl` fence is colored as aLL colors it: keywords and
+distribution names bold steelblue, distortion names violet, numbers copper, strings and notes green,
+comments gray, and brackets dark gray.
+
+```decl
+# a property book, net of a per-occurrence cover
+agg Property 100 claims
+    sev lognorm 10 cv 2
+    occurrence net of 50 xs 10
+    mixed gamma 0.3
+    note{A property book, net of a per-occurrence cover.}
+
+agg Dice 2 claims
+    dsev [1 2 3] [0.5 0.3 0.2]
+    poisson
+
+distortion Price wang 0.25
+```
+
+A program computed in Python reaches the page through `show`, which colors it identically. Given an
+object built from DecL it shows the canonical form the parser understood; given a string it shows the
+program as written.
+
+```{python}
+#| label: decl-show
+from aggregate import build
+from style import show
+
+property_book = build('''
+agg Property 100 claims
+    sev lognorm 10 cv 2
+    occurrence net of 50 xs 10
+    mixed gamma 0.3
+''')
+show(property_book, label='Canonical form, from the built object')
+show('distortion Price wang 0.25', label='As written')
+```
+
 # Conclusion
 
 The checks in the second section are mechanical, and @tbl-moments gives the targets for the first of

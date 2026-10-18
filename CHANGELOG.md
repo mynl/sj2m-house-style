@@ -3,6 +3,19 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.3.0] - 2026-10-18
+
+### Added
+
+- DecL is colored as aLL colors it, in PDF and HTML, through a ```` ```decl ```` fence and the
+  generated syntax definition `decl.xml`. Keywords and distribution names are bold steelblue,
+  distortion names violet, numbers copper, `note{...}` and strings green, and brackets dark gray.
+- `house.show(program, label=None)` displays a program string as written, or a built object's
+  canonical program with its `hints{}`, as a `decl` fence. It needs neither Pygments nor `\PY` macros.
+- `tools\gen_decl_xml.py` writes `decl.xml` from `aggregate`'s AggLexer and aLL's
+  `decl-keywords.json`. The keywords are the union of the two pools, and aLL's distortions are the
+  atoms.
+
 ## [1.2.0] - 2026-10-18
 
 ### Added

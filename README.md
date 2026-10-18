@@ -19,6 +19,26 @@ below is a default, and a project or document can override any of them.
   `csl:`.
 - **Code.** `house.theme` colors every language in the aggregate Loss Lab palette. In PDF, code and
   printed output are set at `\codesize` (`\footnotesize` in documents) and long lines break.
+- **DecL.** A ```` ```decl ```` fence is colored as the aggregate Loss Lab colors it, by `decl.xml`.
+  From Python, `show(program)` displays a program string, or a built object's canonical program, as
+  the same fence.
+
+## Python
+
+`house.py` ships inside the extension. A project keeps a thin local module (`bookstyle.py`,
+`paperstyle.py`, or `style.py` in a note) that puts the installed extension on `sys.path`, derived
+from its own location, and imports the kit; the gallery's `style.py` is the pattern. A project whose
+chapters sit in subdirectories derives the root from `QUARTO_PROJECT_ROOT`, which Quarto sets for the
+kernel.
+
+## Regenerating decl.xml
+
+`decl.xml` is generated, never edited. When `aggregate` or aLL gains a DecL word, regenerate it from
+aLL's keyword pool and bump the kit:
+
+```powershell
+uv run python tools\gen_decl_xml.py <aggregate-api>\web\src\decl-keywords.json
+```
 
 ## Using it in a project
 
