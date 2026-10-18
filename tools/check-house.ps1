@@ -18,8 +18,9 @@ house-style) and reports three things:
      file still carrying a Pygments \PY macro block. A .tex file beside a
      .qmd of the same name is rendered output and is not read.
 
-It never descends into Websites\, KOG-blog\ or sell-sheet\, which the house
-does not govern, nor into build output, caches, .git or an environment.
+It never descends into Websites\, KOG-blog\, sell-sheet\, art-manufacturing\,
+Hacks\ or DOOB-setup\, which the house does not govern, nor into build
+output, caches, .git or an environment.
 Exits 1 when anything is behind, stray or still referenced, and 0 otherwise.
 
 .PARAMETER Root
@@ -58,8 +59,9 @@ if (-not $VenvRoot) {
 if (-not $VenvRoot) { Write-Error "No .venv link in $kit to derive the environment root from; pass -VenvRoot." }
 $VenvRoot = $VenvRoot.TrimEnd('\', '/')
 
-# Never governed by the house (ruling 8 of dev\plan-house-style.md).
-$outOfScope = @('Websites', 'KOG-blog', 'sell-sheet')
+# Never governed by the house: ruling 8 of dev\plan-house-style.md, and the
+# documents Steve kept out at review (2026-10-18).
+$outOfScope = @('Websites', 'KOG-blog', 'sell-sheet', 'art-manufacturing', 'Hacks', 'DOOB-setup')
 # Never worth reading: build output, caches, version control, environments.
 $pruned = @('.git', '.ipynb_checkpoints', '.quarto', '.venv', '_book', '_extensions', '_freeze',
             '_output', '_site', '__pycache__', 'node_modules', 'site_libs', 'tmp')

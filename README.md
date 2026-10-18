@@ -97,7 +97,8 @@ each with `quarto add` and renders it; the installed copies and the output are g
 with its installed house version against the kit's, and flags any `.venv` that is not a link into
 the shared environment root. It also reports any live reference to a retired preamble
 (`prefob*.tex`, `agg-beamer.tex`, `beamer-style.tex`) or a leftover `\PY` macro block. It does not
-enter `Websites\`, `KOG-blog\` or `sell-sheet\`, and it exits 1 while anything is outstanding.
+enter `Websites\`, `KOG-blog\`, `sell-sheet\`, `art-manufacturing\`, `Hacks\` or `DOOB-setup\`, and
+it exits 1 while anything is outstanding.
 
 ## Prerequisites
 
