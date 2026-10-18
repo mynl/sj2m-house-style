@@ -9,8 +9,9 @@ imports ``house``, and adds only what is genuinely local.
 ``aggregate`` is imported lazily, inside the functions that need it, so a
 project that does not use the package does not need it installed.
 
-**Targets.** A document and a slide differ in two things the Python side
-controls: the width a table may take, and the face figure text is set in.
+**Targets.** A document and a slide differ in the width a table may take. Each
+also names the face figure text is set in, serif for both since review, so a
+slide can take a different face with a one-line change.
 ``configure(target=...)`` picks one, once, in the project's setup; a document
 is the default. ``figures()`` then applies the figure style for it.
 
@@ -54,16 +55,16 @@ MIMES = ('text/html', 'text/latex', 'text/plain')
 #: body size: a document's 16.0cm block is 455pt, which at 11pt is 41.4em; a
 #: slide's frame, measured on the 28:17 canvas, is 381.6pt, which at 11pt is
 #: 34.7em. ``figure_face`` is a key of ``FACES``; changing a target's face is
-#: this one line.
+#: this one line. Both targets use serif, chosen by eye at review.
 TARGETS = {
     'document': {'table_width_em': 41.4, 'figure_face': 'serif'},
-    'slide': {'table_width_em': 34.7, 'figure_face': 'sans'},
+    'slide': {'table_width_em': 34.7, 'figure_face': 'serif'},
 }
 
 #: The faces figure text can be set in, all shipped inside matplotlib so a
 #: figure looks the same on any machine. ``serif`` matches STIX Two in a
 #: document: STIXGeneral is the STIX fonts' first release, and the stix
-#: mathtext set draws from it. ``sans`` sits under Fira Sans on a slide.
+#: mathtext set draws from it. ``sans`` is kept for a figure that wants it.
 FACES = {
     'serif': {'font.family': 'serif', 'font.serif': ['STIXGeneral'],
               'mathtext.fontset': 'stix'},

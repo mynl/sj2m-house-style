@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.8.0
+version: 1.9.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -23,9 +23,12 @@ contributes:
       syntax-definitions:
         - decl.xml
       # Bold headers on markdown pipe tables in PDF and on slides. The filter
-      # does nothing in HTML, where the theme already bolds <th>.
+      # does nothing in HTML, where the theme already bolds <th>. On slides,
+      # columns span the text width exactly, as one column does; that filter
+      # acts only on beamer.
       filters:
         - bold-table-headers.lua
+        - columns-text-width.lua
 
     pdf:
       pdf-engine: tectonic

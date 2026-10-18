@@ -7,8 +7,8 @@
 # The fonts. aggregate names Segoe UI first, which exists only on Windows, so a
 # figure rendered elsewhere silently changes face. Every face named here ships
 # inside matplotlib. The text face itself is chosen per target by
-# house.figures(): STIXGeneral with stix mathtext beside STIX Two in a document,
-# DejaVu Sans beside Fira Sans on a slide. The default below is the document's.
+# house.figures(): STIXGeneral with stix mathtext, in documents and on slides
+# alike, with DejaVu Sans kept as the alternative. The default below is it.
 # Neither has a semibold, so the title weight is bold where aggregate's is
 # semibold.
 #

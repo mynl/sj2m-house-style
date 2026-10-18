@@ -114,12 +114,12 @@ print('-'.join(f'{x:.3f}' for x in np.linspace(0, 1, 41)))
 
 The standardized densities of the three books approach the normal as volume grows, and the
 skewness that slows the approach is visible in the right tail. The figure is drawn twice, once in each
-face the house offers, so the two can be compared on a document page. The document face is serif,
-to match the text; the slide face is sans.
+face the house offers. The house face is serif, in documents and on slides alike; the sans face is
+the alternative a figure can ask for.
 
 ```{python}
 #| label: fig-serif
-#| fig-cap: "Standardized densities, serif face (the document default)"
+#| fig-cap: "Standardized densities, serif face (the house default)"
 import matplotlib.pyplot as plt
 from scipy.stats import norm
 from style import figures
@@ -145,7 +145,7 @@ plot_densities()
 
 ```{python}
 #| label: fig-sans
-#| fig-cap: "The same figure in the sans face (the slide default)"
+#| fig-cap: "The same figure in the sans face (the alternative)"
 figures(face='sans')
 plot_densities()
 figures()

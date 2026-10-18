@@ -3,6 +3,21 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.9.0] - 2026-10-18
+
+### Changed
+
+- Slide figures use the serif face, STIXGeneral with stix math, as documents do. DejaVu Sans stays
+  available as `figures(face='sans')`.
+- On slides, two columns span exactly the text width, so they line up with a full-width block
+  above them. Beamer's default overhung it by about 6.5pt on each side. `columns-text-width.lua`
+  adds pandoc's `onlytextwidth` to every columns div unless the div sets its own width.
+
+### Added
+
+- The gallery deck shows level-three headings as blocks, alert and example blocks, two columns
+  under a full-width block, a figure beside text, and a row of two figures.
+
 ## [1.8.0] - 2026-10-18
 
 ### Changed

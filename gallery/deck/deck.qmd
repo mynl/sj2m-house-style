@@ -19,6 +19,25 @@ configure(target='slide')
 figures()
 books = {lam: build(f'agg L{lam} {lam} claims sev lognorm 10 cv 2 poisson')
          for lam in (10, 100, 1000)}
+ZZ = np.linspace(-3, 8, 551)
+
+
+def density(ax, legend=True):
+    """Standardized densities of the three books against the standard normal."""
+    for lam, a in books.items():
+        z = (a.xs - a.est_m) / a.est_sd
+        ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
+    ax.plot(ZZ, norm.pdf(ZZ), ls='--', c='k', lw=1, label='normal')
+    ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$',
+           ylabel='density')
+    if legend:
+        ax.legend()
+
+
+def log_density(ax):
+    """The same densities on a log scale, where the tails separate."""
+    density(ax, legend=False)
+    ax.set(xlim=[-3, 8], ylim=[1e-5, 1], yscale='log', xlabel='standardized loss')
 ```
 
 # The compound Poisson
@@ -80,6 +99,80 @@ distortion Price wang 0.25
 show(books[10], label='From Python, canonical form')
 ```
 
+# Layout
+
+## Sub heads become blocks
+
+### A level-three heading
+
+Inside a slide, a level-three heading opens a block: a title bar, with the body on a tinted ground
+below it.
+
+- A block holds bullets,
+- or a paragraph, an equation or code.
+
+### A second block
+
+$$
+\mathsf{P}A = \lambda\,\mathsf{P}X, \qquad
+\operatorname{Var}A = \lambda\,\mathsf{P}X^2 .
+$$
+
+## Alert and example blocks
+
+### An alert block {.alert}
+
+The CV of the compound Poisson is $\sqrt{\mathsf{P}X^2/\lambda}\,/\,\mathsf{P}X$, so it falls like
+$1/\sqrt\lambda$ whatever the severity.
+
+### An example block {.example}
+
+Lognormal severity, mean 10 and CV 2: the CV of the aggregate is 0.71 at $\lambda = 10$ and 0.07
+at $\lambda = 1000$.
+
+## Two columns span the width of one
+
+### One block across the full width
+
+Its left and right edges are the text block's, and the two columns below line up with them.
+
+:::: {.columns}
+::: {.column width="48%"}
+### Left column
+
+- Two columns of 48% leave 4% as the gap.
+- Each holds a block, bullets or a figure.
+:::
+::: {.column width="48%"}
+### Right column
+
+$$
+\int_0^\infty S(x)\,dx = \mathsf{P}X
+$$
+:::
+::::
+
+## A figure beside text
+
+:::: {.columns}
+::: {.column width="40%"}
+- The three books share a severity and differ only in volume.
+- As expected claims grow, the standardized density closes on the normal.
+- The figure is drawn at the width of its column, in code, so its type is not shrunk to fit.
+:::
+::: {.column width="56%"}
+```{python}
+#| label: deck-fig-column
+#| echo: false
+# The size is given here, in code: under Jupyter a cell's fig-width only
+# scales the finished image, and the type shrinks with it. 2.95in is 56% of
+# the 5.3in frame.
+fig, ax = plt.subplots(figsize=(2.95, 2.3))
+density(ax)
+```
+:::
+::::
+
 # Exhibits
 
 ## Computed against the closed forms
@@ -95,34 +188,23 @@ for lam, a in books.items():
 GT(pd.DataFrame(rows).T.rename_axis('claims'))
 ```
 
-## Standardized densities, sans face (the slide default)
+## Standardized densities
 
 ```{python}
-#| label: deck-fig-sans
+#| label: deck-fig
 #| echo: false
-def plot_densities():
-    """Standardized densities of the three books against the standard normal."""
-    fig, ax = plt.subplots()
-    for lam, a in books.items():
-        z = (a.xs - a.est_m) / a.est_sd
-        ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
-    zz = np.linspace(-3, 5, 401)
-    ax.plot(zz, norm.pdf(zz), ls='--', c='k', lw=1, label='normal')
-    ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$',
-           ylabel='density')
-    ax.legend()
-
-plot_densities()
+fig, ax = plt.subplots()
+density(ax)
 ```
 
-## The same figure, serif face (the document default)
+## A row of two
 
 ```{python}
-#| label: deck-fig-serif
+#| label: deck-fig-row
 #| echo: false
-figures(face='serif')
-plot_densities()
-figures()
+fig, (ax0, ax1) = plt.subplots(1, 2)
+density(ax0)
+log_density(ax1)
 ```
 
 ## References

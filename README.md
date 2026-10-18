@@ -28,16 +28,16 @@ below is a default, and a project or document can override any of them.
   `configure(target=...)`. Integer-valued floats print as integers, and error columns print in
   scientific notation. `receipt` formats a mixed-type audit record. Frames that `qd` prints stay as
   text. Pipe tables get bold headers in PDF.
-- **Figures.** `figures()` applies `house.mplstyle` with the target's face: STIXGeneral with stix
-  math in documents, DejaVu Sans on slides, both shipped inside matplotlib. Size comes from the
-  format, 6.3 × 3.9 inches in documents.
+- **Figures.** `figures()` applies `house.mplstyle`, with figure text in STIXGeneral and stix
+  math, in documents and on slides alike; DejaVu Sans is the alternative. Both ship inside
+  matplotlib. Size comes from the format, 6.3 × 3.9 inches in documents.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
   red. Text is Fira Sans and Fira Math, and code is set at the small `\codesize`. The deck macros
-  (full-bleed images, red callouts, QR cards) come with it. A deck's setup calls
-  `configure(target='slide')`, which sets the table budget to the frame width and figures to the
-  sans face.
+  (full-bleed images, red callouts, QR cards) come with it. Two columns span exactly the width
+  of one. A deck's setup calls `configure(target='slide')`, which sets the table budget to the
+  frame width.
 
 ## Python
 
