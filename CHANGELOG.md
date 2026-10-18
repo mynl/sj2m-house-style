@@ -3,6 +3,16 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.8.0] - 2026-10-18
+
+### Changed
+
+- The citation style is now `house.csl`, a complete style the kit owns, in place of
+  `journal-of-risk-and-uncertainty.csl`. The old file held no formatting and fetched its parent
+  from zotero.org on every render, so a render with no network failed.
+- Citations and references come out exactly as before: 94 references of every entry type format
+  identically under both, in text and in LaTeX.
+
 ## [1.7.0] - 2026-10-18
 
 ### Added

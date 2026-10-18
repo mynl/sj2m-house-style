@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.7.0
+version: 1.8.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -10,9 +10,10 @@ contributes:
     # Anything set here is a default: a project's _quarto.yml, a profile, or a
     # document's front matter overrides it.
     common:
-      # The house citation style. A project or document overrides it with its
+      # The house citation style, an independent style the kit owns, so a
+      # render fetches nothing. A project or document overrides it with its
       # own `csl:`, as a journal submission does.
-      csl: journal-of-risk-and-uncertainty.csl
+      csl: house.csl
       # One highlight theme colors every language in the aggregate Loss Lab
       # palette, so Python and DecL share it on the page, on a slide and on
       # the web.

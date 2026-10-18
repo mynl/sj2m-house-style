@@ -588,3 +588,19 @@ Execution started 2026-10-18 on Steve's `/execute-plan`, which approves the plan
 - **[check]** Done, unversioned. `tools\check-house.ps1` walks the parent of the kit (2 seconds over `D:\Projects`). A project is a directory with `_quarto.yml`; a note is a directory of `.qmd` files with no `_quarto.yml` in it or above it. It derives the environment root from the kit's own `.venv` link target (`V:\uv\venvs`), so no drive letter is written into it, and `-VenvRoot` overrides the root. TeX `%` comments and YAML `#` comments are ignored, so a file named in a comment does not count as a reference, and pandoc's own `.tex` output is skipped. It exits 1 while anything is outstanding. First run, before any migration: 31 projects and notes at `none`, no stray `.venv`, and 35 references and `\PY` blocks.
   - **A scope finding.** The tree holds Quarto documents the survey does not list: `art-manufacturing` (three note directories, one naming `prefob.tex`), `Hacks\aggregate`, `Hacks\archivum` and `notes\DOOB-setup`. Ruling 7 brings every Quarto document into scope, and ruling 8 excludes none of these. Steve rules at [house-review] whether they migrate.
   - The HIG note's `.venv` links into `V:\uv\venvs` (under its old Q2 name), so the check does not flag it. Ruling 15 fixes the name at [migrate-notes].
+- **[house-review] Execution stopped here, 2026-10-18** (ruling 17), with the kit at 1.7.0 and the whole gallery rendering cleanly from `tools\render-gallery.ps1`. No project has been migrated and no instruction file edited. The questions for Steve are the findings marked "for [house-review]" above, together with the figure faces.
+
+### Review round 1, 2026-10-18
+
+Steve's rulings on the [house-review] questions, and the changes made from them. Execution is still stopped short of [rules]: no project is migrated until Steve says go.
+
+- **Rulings.**
+  - The figure face is serif.
+  - The house owns its citation style.
+  - The out-of-survey documents (`art-manufacturing`, `Hacks`, `notes\DOOB-setup`) do not migrate.
+  - The "Environments" correction stands as noted.
+  - Figure size, figure text size, and the slide fonts are open. Claude prepares samples and advice.
+- **[own-csl]** 1.8.0. The kit ships `house.csl`, an independent style: the body of `springer-socpsych-author-date.csl` as zotero.org served it on 2026-10-18, with a new `<info>` block and the dependent's `default-locale="en-US"`. `journal-of-risk-and-uncertainty.csl` is removed from the kit.
+  - Equivalence: 94 bibliography keys spread across ten entry types, together with in-text, locator, multi-cite and suppressed-author citations, render byte-identically under the old and new styles, both to plain text and to LaTeX.
+  - Offline: with the network blocked by a dead proxy, pandoc fails on the old style with `Could not fetch http://www.zotero.org/styles/springer-socpsych-author-date` and succeeds on the new one with identical output. The gallery article renders under the same block.
+  - The plan's Citations paragraph and its repository listing still name the old file; this entry supersedes them.

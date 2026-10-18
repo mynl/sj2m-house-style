@@ -15,8 +15,9 @@ below is a default, and a project or document can override any of them.
 - **Fonts.** STIX Two Text and STIX Two Math; headings in the text face, bold; DejaVu Sans Mono for
   code, scaled to the lowercase height. Every face comes from tectonic's bundle, so a render does
   not depend on the fonts installed on the machine. `\mathsf{P}` takes the math font's sans P.
-- **Citations.** `journal-of-risk-and-uncertainty.csl`, which a project overrides with its own
-  `csl:`.
+- **Citations.** `house.csl`, author-date in the Springer form the Journal of Risk and Uncertainty
+  uses. The kit owns it outright, so a render needs no network, and house changes to the citation
+  style are made there. A project overrides it with its own `csl:`.
 - **Code.** `house.theme` colors every language in the aggregate Loss Lab palette. In PDF, code and
   printed output are set at `\codesize` (`\footnotesize` in documents) and long lines break.
 - **DecL.** A ```` ```decl ```` fence is colored as the aggregate Loss Lab colors it, by `decl.xml`.
