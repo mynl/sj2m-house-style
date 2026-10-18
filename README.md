@@ -90,6 +90,14 @@ house. A journal's demands go in a submission profile, `_quarto-submission.yml`,
 note. They are the kit's acceptance test. `tools\render-gallery.ps1` installs the working kit into
 each with `quarto add` and renders it; the installed copies and the output are gitignored.
 
+## Checking the tree
+
+`tools\check-house.ps1` is read only. It lists every Quarto project and standalone note in the tree,
+with its installed house version against the kit's, and flags any `.venv` that is not a link into
+the shared environment root. It also reports any live reference to a retired preamble
+(`prefob*.tex`, `agg-beamer.tex`, `beamer-style.tex`) or a leftover `\PY` macro block. It does not
+enter `Websites\`, `KOG-blog\` or `sell-sheet\`, and it exits 1 while anything is outstanding.
+
 ## Prerequisites
 
 Quarto 1.10 or later, tectonic, uv, and PowerShell 7. `uv sync` builds the Python environment the
