@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from aggregate import build
 from scipy.stats import norm
-from style import GT, configure, figures, show
+from style import GT, configure, figure, figures, show
 
 configure(target='slide')
 figures()
@@ -155,19 +155,16 @@ $$
 ## A figure beside text
 
 :::: {.columns}
-::: {.column width="40%"}
+::: {.column width="48%"}
 - The three books share a severity and differ only in volume.
 - As expected claims grow, the standardized density closes on the normal.
-- The figure is drawn at the width of its column, in code, so its type is not shrunk to fit.
+- The figure is half the frame, the width of its column, so its type prints at full size.
 :::
-::: {.column width="56%"}
+::: {.column width="48%"}
 ```{python}
 #| label: deck-fig-column
 #| echo: false
-# The size is given here, in code: under Jupyter a cell's fig-width only
-# scales the finished image, and the type shrinks with it. 2.95in is 56% of
-# the 5.3in frame.
-fig, ax = plt.subplots(figsize=(2.95, 2.3))
+fig, ax = figure('half')
 density(ax)
 ```
 :::
@@ -202,7 +199,7 @@ density(ax)
 ```{python}
 #| label: deck-fig-row
 #| echo: false
-fig, (ax0, ax1) = plt.subplots(1, 2)
+fig, (ax0, ax1) = figure('full', cols=2)
 density(ax0)
 log_density(ax1)
 ```

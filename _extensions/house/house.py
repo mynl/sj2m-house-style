@@ -39,8 +39,8 @@ from pathlib import Path
 import pandas as pd
 from IPython.display import Markdown, display
 
-__all__ = ['FACES', 'GT', 'MIMES', 'TARGETS', 'configure', 'figures',
-           'house_style', 'receipt', 'show']
+__all__ = ['FACES', 'GT', 'MIMES', 'TARGETS', 'WIDTHS', 'configure', 'figsize',
+           'figure', 'figures', 'house_style', 'receipt', 'show']
 
 # Every step down greater_tables' scale ladder is logged at WARNING, and Quarto
 # captures a kernel's stderr into the rendered cell, so a wide table would
@@ -56,10 +56,21 @@ MIMES = ('text/html', 'text/latex', 'text/plain')
 #: slide's frame, measured on the 28:17 canvas, is 381.6pt, which at 11pt is
 #: 34.7em. ``figure_face`` is a key of ``FACES``; changing a target's face is
 #: this one line. Both targets use serif, chosen by eye at review.
+#: ``text_width`` is the same block in inches, the width of a full figure, and
+#: ``max_height`` the tallest figure that fits: on a slide, what fits under
+#: the frame title.
 TARGETS = {
-    'document': {'table_width_em': 41.4, 'figure_face': 'serif'},
-    'slide': {'table_width_em': 34.7, 'figure_face': 'serif'},
+    'document': {'table_width_em': 41.4, 'figure_face': 'serif',
+                 'text_width': 6.3, 'max_height': 8.0},
+    'slide': {'table_width_em': 34.7, 'figure_face': 'serif',
+              'text_width': 5.3, 'max_height': 2.4},
 }
+
+#: The house figure widths, as fractions of the text width. Half is 48%, so
+#: two halves leave a 4% gap, as two 48% columns do on a slide; in a document
+#: it is 3.0in (77mm), close to a journal's one-column figure (Springer 84mm).
+#: A single figure is half width unless it needs more room.
+WIDTHS = {'half': 0.48, 'three-quarter': 0.75, 'full': 1.0}
 
 #: The faces figure text can be set in, all shipped inside matplotlib so a
 #: figure looks the same on any machine. ``serif`` matches STIX Two in a
@@ -128,6 +139,78 @@ def figures(face=None):
         raise ValueError(f'face {face!r} is not one of {sorted(FACES)}')
     plt.style.use(MPLSTYLE)
     mpl.rcParams.update(FACES[face])
+
+
+def figsize(width='half', rows=1, cols=1, height=None):
+    """The size, in inches, of a house figure for the current target.
+
+    Parameters
+    ----------
+    width : str
+        A key of ``WIDTHS``: ``'half'``, the default for a single figure,
+        ``'three-quarter'`` for one that needs more room, or ``'full'`` for a
+        row of panels.
+    rows, cols : int
+        The grid of panels the figure holds.
+    height : float, optional
+        The height in inches, overriding the rule below.
+
+    Returns
+    -------
+    tuple of float
+        ``(width, height)``, ready for ``figsize=``.
+
+    Raises
+    ------
+    ValueError
+        If the width is unknown.
+
+    Notes
+    -----
+    A figure is drawn at the size it is printed, so its type prints at the
+    size the style names. Under Jupyter a cell's ``fig-width`` does not reach
+    matplotlib: it only scales the finished image, and the type with it. A
+    figure that is not the format's default size therefore takes its size
+    here, in code.
+
+    Each row of panels is as tall as a panel is wide divided by an aspect of
+    1.4, or 1.6 for a panel wider than 4in, and never less than 2in, so the
+    panels of a row of three still have room for their labels. The whole is
+    capped at the target's ``max_height``. In a document a half-width figure
+    is 3.0 × 2.2in, a full row of two 6.3 × 2.25in, and a full row of three
+    6.3 × 2.0in.
+    """
+    if width not in WIDTHS:
+        raise ValueError(f'width {width!r} is not one of {sorted(WIDTHS)}')
+    target = TARGETS[_target]
+    w = WIDTHS[width] * target['text_width']
+    if height is None:
+        panel = w / cols
+        height = rows * max(panel / (1.6 if panel > 4 else 1.4), 2.0)
+    return round(w, 2), round(min(height, target['max_height']), 2)
+
+
+def figure(width='half', rows=1, cols=1, height=None, **kwargs):
+    """A house figure and its axes, drawn at the size it is printed.
+
+    ``plt.subplots`` with ``figsize`` taken from ``figsize()``. Everything
+    else passes through, such as ``sharey=True``.
+
+    Parameters
+    ----------
+    width, rows, cols, height
+        As for ``figsize()``.
+    **kwargs
+        Passed to ``matplotlib.pyplot.subplots``.
+
+    Returns
+    -------
+    fig : matplotlib.figure.Figure
+    axs : matplotlib.axes.Axes or ndarray of Axes
+    """
+    import matplotlib.pyplot as plt
+    return plt.subplots(rows, cols, figsize=figsize(width, rows, cols, height),
+                        **kwargs)
 
 
 def house_style():

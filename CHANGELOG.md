@@ -3,6 +3,24 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.10.0] - 2026-10-18
+
+### Changed
+
+- Figure type is set in absolute sizes and prints at them: labels and titles 9pt, ticks and
+  legend 8pt, in every figure. It was 7.1pt and 5.9pt.
+- Legend entries sit closer together, so a legend takes less of a small panel.
+- A single figure in a document or on the web is half the text width, 3.0 × 2.2 inches. It was
+  the full width, 6.3 × 3.9.
+
+### Added
+
+- `figure(width, rows, cols)` makes a figure at the house size, half, three-quarter or full
+  width, with any grid of panels. `figsize()` gives the same size as a tuple. A row of three at
+  full width is 6.3 × 2.0 inches; on a slide the sizes follow the frame.
+- The gallery article shows a half-width figure and a full-width row of three; the deck sizes its
+  figures with `figure`.
+
 ## [1.9.0] - 2026-10-18
 
 ### Changed

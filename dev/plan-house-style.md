@@ -619,3 +619,19 @@ Steve's rulings on the [house-review] questions, and the changes made from them.
   - **Code size on slides.** Code is set at 5.5pt, which on the 6.2 × 3.8 inch frame is about 11pt on PowerPoint's 13.3 × 7.5 inch slide. Body text is about 22pt there. University accessibility guides put the floor at 18pt.
   - **The Klugman edition.** It prints as "(Fifth.)" because the library's `edition` field holds the word. The style prints `5` as "5th ed.". That is a fix in the library, through archivum, and not in the style.
 - **[check]** Steve's ruling keeps `art-manufacturing`, `Hacks` and `notes\DOOB-setup` out of the house, so `check-house.ps1` no longer descends into them. It would otherwise report them as `none` forever and never exit 0. This is tooling, unversioned.
+
+### Review round 2, 2026-10-18
+
+- **Rulings.**
+  - **Figures.** Half or full width, three-quarter when a figure needs more room. Labels and titles are 9pt, ticks 8pt, and legend entries sit tighter (as in Figure 12 of the size specimen).
+  - **aggregate's style may change**; it was not locked in with 1.0.
+  - **Slides.** The colors, blocks and columns stand. Sans is for headings, titles and block titles only. Body text and bullets are serif, and math is serif, never sans. Lato is the one sans Steve liked; the others read as too bold.
+  - **Page.** The line length stays.
+  - **DecL.** The single word list lives in `aggregate`.
+- **[figure-sizes]** 1.10.0.
+  - `house.mplstyle` sets absolute sizes: 9pt for labels and titles, 8pt for ticks and legend. Its legend is tighter: labelspacing 0.25, borderpad 0.3, handlelength 1.6, handletextpad 0.5.
+  - `house.figsize()` and `house.figure()` give half (48% of the text width), three-quarter and full width for any grid of panels. Each row is the panel width over an aspect of 1.4, or 1.6 for a panel wider than 4in, never under 2in, and capped at the target's height: 8in in a document, 2.4in on a slide.
+  - Documents and the web default to the half size, 3.02 × 2.16in. Slides keep the full frame.
+  - Half is 48% rather than the specimen's 3.1in, so that two halves match two 48% columns on a slide.
+  - The gallery article now shows a half-width figure and a full row of three, and drops the sans comparison. The deck sizes its figures with `figure`.
+  - On the book's web page the half figure shows at 437 × 313 CSS pixels. The style's 144 dpi puts its labels at about body-text size there.

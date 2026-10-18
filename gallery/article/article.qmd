@@ -113,42 +113,61 @@ print('-'.join(f'{x:.3f}' for x in np.linspace(0, 1, 41)))
 # Figures
 
 The standardized densities of the three books approach the normal as volume grows, and the
-skewness that slows the approach is visible in the right tail. The figure is drawn twice, once in each
-face the house offers. The house face is serif, in documents and on slides alike; the sans face is
-the alternative a figure can ask for.
+skewness that slows the approach is visible in the right tail. A single figure is half the text
+width, the house default, and is drawn at the size it is printed: labels and titles at 9pt, ticks
+and the legend at 8pt.
 
 ```{python}
-#| label: fig-serif
-#| fig-cap: "Standardized densities, serif face (the house default)"
+#| label: fig-density
+#| fig-cap: "Standardized densities, at the default half width"
 import matplotlib.pyplot as plt
 from scipy.stats import norm
-from style import figures
+from style import figure, figures
 
 books = {lam: build(f'agg L{lam} {lam} claims sev lognorm 10 cv 2 poisson')
          for lam in (10, 100, 1000)}
+ZZ = np.linspace(-3, 8, 551)
 
-def plot_densities():
+
+def density(ax, legend=True, log=False):
     """Standardized densities of the three books against the standard normal."""
-    fig, ax = plt.subplots()
     for lam, a in books.items():
         z = (a.xs - a.est_m) / a.est_sd
         ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
-    zz = np.linspace(-3, 5, 401)
-    ax.plot(zz, norm.pdf(zz), ls='--', c='k', lw=1, label='normal')
+    ax.plot(ZZ, norm.pdf(ZZ), ls='--', c='k', lw=1, label='normal')
     ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$',
-           ylabel='density', title='Compound Poisson, lognormal severity')
-    ax.legend()
+           ylabel='density')
+    if log:
+        ax.set(xlim=[-3, 8], ylim=[1e-5, 1], yscale='log', xlabel='standardized loss')
+    if legend:
+        ax.legend()
+
+
+def distribution(ax):
+    """Distribution functions of the three books against the standard normal."""
+    for lam, a in books.items():
+        ax.plot((a.xs - a.est_m) / a.est_sd, np.cumsum(a.agg_density))
+    ax.plot(ZZ, norm.cdf(ZZ), ls='--', c='k', lw=1)
+    ax.set(xlim=[-3, 5], xlabel='standardized loss', ylabel='probability')
+
 
 figures()
-plot_densities()
+fig, ax = plt.subplots()
+density(ax)
 ```
 
+A row of panels takes the full width from `figure`, which draws it at its printed size too, so its
+type matches the single figure's.
+
 ```{python}
-#| label: fig-sans
-#| fig-cap: "The same figure in the sans face (the alternative)"
-figures(face='sans')
-plot_densities()
-figures()
+#| label: fig-row
+#| fig-cap: "Density, log density and distribution: a full-width row of three"
+fig, axs = figure('full', cols=3)
+density(axs[0])
+density(axs[1], legend=False, log=True)
+distribution(axs[2])
+for ax, title in zip(axs, ('Density', 'Log density', 'Distribution')):
+    ax.set_title(title)
 ```
 
 # Programs in DecL

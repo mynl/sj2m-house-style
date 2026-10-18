@@ -30,7 +30,12 @@ below is a default, and a project or document can override any of them.
   text. Pipe tables get bold headers in PDF.
 - **Figures.** `figures()` applies `house.mplstyle`, with figure text in STIXGeneral and stix
   math, in documents and on slides alike; DejaVu Sans is the alternative. Both ship inside
-  matplotlib. Size comes from the format, 6.3 × 3.9 inches in documents.
+  matplotlib. Every figure is drawn at the size it is printed, so its type prints at the size
+  the style names: labels and titles 9pt, ticks and legend 8pt. A single figure is half the text
+  width, 3.0 × 2.2 inches in documents, the format's default. `figure('three-quarter')` gives one
+  that needs more room, and `figure('full', cols=3)` a row of panels; `figsize()` gives the same
+  sizes as a tuple. Size a figure in code: under Jupyter a cell's `fig-width` only scales the
+  finished image, and the type shrinks with it.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
