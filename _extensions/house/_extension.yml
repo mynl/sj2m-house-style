@@ -2,16 +2,64 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.0.0
+version: 1.1.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
     # A document writes `format: house-pdf`, `house-html` or `house-beamer`.
     # Anything set here is a default: a project's _quarto.yml, a profile, or a
     # document's front matter overrides it.
-    common: {}
+    common:
+      # The house citation style. A project or document overrides it with its
+      # own `csl:`, as a journal submission does.
+      csl: journal-of-risk-and-uncertainty.csl
+
     pdf:
       pdf-engine: tectonic
+      # Without --print tectonic swallows the TeX engine's own message, and
+      # -Zcontinue-on-errors reports every LaTeX error in one pass instead of
+      # stopping at the first.
+      pdf-engine-opts:
+        - --print
+        - -Zcontinue-on-errors
+
+      # The page: A4, 11pt, 2.5cm margins all round, one sided, which gives a
+      # text block 16.0cm (455pt) wide. scrartcl is the default because the
+      # house preamble needs a KOMA class; a book sets scrreprt in its own
+      # _quarto.yml, which has no blank pages before chapters on screen.
+      documentclass: scrartcl
+      papersize: a4
+      fontsize: 11pt
+      geometry:
+        - margin=2.5cm
+      fig-pos: H
+
+      # The fonts, all from tectonic's bundle and none from the system, so a
+      # document renders the same on any machine. Named by file, because a
+      # family name is looked up among the system fonts. STIX Two Text and
+      # STIX Two Math are drawn as a matched pair for scientific work. DejaVu
+      # Sans Mono is scaled to the text face's lowercase height, so code set
+      # inline does not stand taller than the words around it.
+      mainfont: STIXTwoText-Regular.otf
+      mainfontoptions:
+        - BoldFont=STIXTwoText-Bold.otf
+        - ItalicFont=STIXTwoText-Italic.otf
+        - BoldItalicFont=STIXTwoText-BoldItalic.otf
+      mathfont: STIXTwoMath-Regular.otf
+      monofont: DejaVuSansMono.ttf
+      monofontoptions:
+        - Scale=MatchLowercase
+        - BoldFont=DejaVuSansMono-Bold.ttf
+        - ItalicFont=DejaVuSansMono-Oblique.ttf
+        - BoldItalicFont=DejaVuSansMono-BoldOblique.ttf
+
+      include-in-header:
+        - house.tex
+
     html: {}
+
     beamer:
       pdf-engine: tectonic
+      pdf-engine-opts:
+        - --print
+        - -Zcontinue-on-errors

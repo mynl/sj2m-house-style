@@ -9,6 +9,15 @@ and commits, so a project still builds from a clone with nothing outside its rep
 The extension contributes three formats, `house-pdf`, `house-html` and `house-beamer`. Each setting
 below is a default, and a project or document can override any of them.
 
+- **Page.** A4, 11pt, 2.5cm margins, one sided: a text block 16.0cm (455pt) wide. Articles use
+  `scrartcl`, the default; a book sets `documentclass: scrreprt` in its `_quarto.yml`. Figures and
+  tables stay where they are written.
+- **Fonts.** STIX Two Text and STIX Two Math; headings in the text face, bold; DejaVu Sans Mono for
+  code, scaled to the lowercase height. Every face comes from tectonic's bundle, so a render does
+  not depend on the fonts installed on the machine. `\mathsf{P}` takes the math font's sans P.
+- **Citations.** `journal-of-risk-and-uncertainty.csl`, which a project overrides with its own
+  `csl:`.
+
 ## Using it in a project
 
 Install or update the kit from the project's root directory, or, for a standalone note with no

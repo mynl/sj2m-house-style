@@ -1,0 +1,43 @@
+%==============================================================================
+% house.tex -- the house preamble for documents: articles, reports and books
+%
+% Loaded by the house-pdf format, after house-common.tex. Slides load
+% house-beamer.tex in its place. The page itself (A4, 11pt, 2.5cm margins, one
+% sided) and the fonts are format keys in _extension.yml, not LaTeX, so a
+% project overrides them in YAML.
+%==============================================================================
+
+%-------------------------------------------------------------------- headings
+% KOMA sets headings, the title and description labels in sans by default. The
+% house sets them in the text face, bold, so a page carries one family of type
+% and not two. Guarded, because a project that overrides the class with a
+% standard one (article, report, book) has no KOMA font commands at all.
+\makeatletter
+\@ifundefined{addtokomafont}{}{%
+  \addtokomafont{disposition}{\rmfamily}%
+  \setkomafont{descriptionlabel}{\normalfont\bfseries}%
+}
+\makeatother
+
+%-------------------------------------------------------------- math alphabets
+% Expectation is written \mathsf{P}. By default unicode-math sets \mathsf in the
+% text sans family, and the house names no sans for documents, so the P came
+% out in Latin Modern Sans, the one TeX default face left in the page. `sym`
+% takes the letter from the math font's own sans-serif alphabet instead, which
+% STIX Two Math draws to match the rest of the mathematics. Guarded, because
+% unicode-math is loaded only when a math font is named.
+\makeatletter
+\@ifundefined{unimathsetup}{}{\unimathsetup{mathsf=sym}}
+\makeatother
+
+%------------------------------------------------------------- float placement
+% Figures and tables stay beside the text that introduces them. greater_tables
+% and pandoc both wrap a table in a bare `\begin{table}`, a float with no
+% placement specifier, so LaTeX applies the class default `tbp`: top, bottom
+% or its own page, but never here. The table then lands at the top of the next
+% page, above the sentence that introduces it, and reads as missing. `float`
+% adds the `H` specifier and `\floatplacement` makes it the default. `fig-pos:
+% H` in _extension.yml does the same for figures. This is the setting the
+% books used in their prefob.tex.
+\usepackage{float}
+\floatplacement{table}{H}

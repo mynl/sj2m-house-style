@@ -13,6 +13,9 @@ book:
     - index.qmd
     - computing.qmd
     - exhibits.qmd
+    - references.qmd
+
+bibliography: D:/Projects/Biblio/uber-library.bib
 
 number-sections: true
 toc: true

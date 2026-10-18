@@ -1,0 +1,9 @@
+# The submission profile: what a journal demands and the house does not, kept
+# out of the house look. Rendered with
+#
+#   quarto render --profile submission
+#
+# This one is a NAAJ-style manuscript: 12pt and double spaced. A journal with
+# its own citation style names it here too, with `csl:`.
+fontsize: 12pt
+linestretch: 2

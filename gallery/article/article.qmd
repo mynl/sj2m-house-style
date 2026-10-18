@@ -20,7 +20,7 @@ $$
 A = X_1 + \cdots + X_N,
 $$ {#eq-aggregate}
 with $A = 0$ when $N = 0$. When $N$ is Poisson with mean $\lambda$ the distribution of $A$ is called
-compound Poisson. Its moments follow from conditioning on $N$: $\mathsf{P}A = \lambda \mathsf{P}X$, and the
+compound Poisson [@Klugman2019]. Its moments follow from conditioning on $N$: $\mathsf{P}A = \lambda \mathsf{P}X$, and the
 variance of $A$ is $\lambda \mathsf{P}X^2$, so the coefficient of variation falls like $\lambda^{-1/2}$ as
 the portfolio grows.
 
@@ -29,8 +29,11 @@ than written down. The characteristic function does have one,
 $$
 \phi_A(t) = \exp\bigl(\lambda(\phi_X(t) - 1)\bigr),
 $$
-and the fast Fourier transform turns that identity into an algorithm.[^fft] The method discretizes
-$X$ on a grid of bucket size $b$, transforms, applies the identity pointwise, and inverts.
+and the fast Fourier transform turns that identity into an algorithm, which @Mildenhall2024 describes
+in full.[^fft] The method discretizes
+$X$ on a grid of bucket size $b$, transforms, applies the identity pointwise, and inverts. The same
+grid carries κ, the conditional expectation of a unit's loss given the total, and ϕ, the
+characteristic function, both written here as Unicode characters in running text.
 
 [^fft]: The transform is exact on the grid; the error lives entirely in the discretization of $X$
     and in aliasing when the grid is too short to hold the tail of $A$.
@@ -62,3 +65,8 @@ lognormal severity with CV 2. Its numbers come from the closed-form moments.
 The checks in the second section are mechanical, and @tbl-moments gives the targets for the first of
 them. Each element of this article returns in the book and the deck, so that the three
 can be laid side by side.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

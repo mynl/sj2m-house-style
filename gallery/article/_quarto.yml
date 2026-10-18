@@ -3,4 +3,6 @@ project:
   type: default
   output-dir: _output
 
+bibliography: D:/Projects/Biblio/uber-library.bib
+
 format: house-pdf

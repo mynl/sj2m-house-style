@@ -3,6 +3,21 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.1.0] - 2026-10-18
+
+### Added
+
+- The document page: A4, 11pt, 2.5cm margins, one sided, with `scrartcl` as the default class.
+  Figures and tables stay where they are written (`H`).
+- STIX Two Text and STIX Two Math for text and mathematics, and DejaVu Sans Mono scaled to the
+  lowercase height for code, all from tectonic's bundle. Headings and the title are set in the text
+  face, bold, rather than KOMA's sans.
+- `\mathsf{P}` takes its P from STIX Two Math's sans alphabet. Without this it came out in Latin
+  Modern Sans, the one TeX default face left on the page.
+- The house citation style, `journal-of-risk-and-uncertainty.csl`, for every format.
+- The gallery article demonstrates a submission profile (12pt, double spaced) in
+  `_quarto-submission.yml`.
+
 ## [1.0.0] - 2026-10-18
 
 ### Added
