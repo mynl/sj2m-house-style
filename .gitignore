@@ -1,0 +1,40 @@
+# The environment is a link to V:\uv\venvs\house-style; never commit it.
+.venv
+.venv/
+__pycache__/
+
+# Quarto build churn, in the gallery projects and anywhere else.
+.quarto/
+_output/
+_book/
+_site/
+_freeze/
+*_files/
+*.quarto_ipynb
+**/*.quarto_ipynb
+
+# Each gallery project installs its own copy of the kit with `quarto add`,
+# through tools\render-gallery.ps1. The copy is the kit at the moment of the
+# render, so it is churn, not source.
+gallery/*/_extensions/
+
+# Rendered output written beside a source file.
+gallery/**/*.pdf
+gallery/**/*.html
+gallery/**/*.tex
+gallery/**/*.log
+
+# Scratch work, and the dated pre-migration archives of directories that are
+# not under git.
+tmp/
+
+# Data firewall: no data files in the repository.
+*.csv
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+.env
+*.local.yaml
+*.log

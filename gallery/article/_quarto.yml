@@ -1,0 +1,6 @@
+# The gallery article: a paper, rendered to PDF only, as the papers are.
+project:
+  type: default
+  output-dir: _output
+
+format: house-pdf

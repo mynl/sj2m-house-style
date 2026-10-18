@@ -1,0 +1,20 @@
+# Dependencies only: the kit is a Quarto extension, not a Python package.
+# The environment lives at V:\uv\venvs\house-style, linked here as .venv, and
+# `uv sync` rebuilds it. It runs the gallery and tools\gen_decl_xml.py.
+#
+# uv requires a version field, and this one means nothing. The kit's version is
+# single-sourced in _extensions\house\_extension.yml.
+[project]
+name = "house-style"
+version = "0.0.0"
+requires-python = ">=3.13"
+dependencies = [
+    "aggregate>=1.2.0",
+    "greater_tables>=7.0.0",
+    "jupyter",
+    "matplotlib",
+    "pandas",
+]
+
+[tool.uv]
+package = false

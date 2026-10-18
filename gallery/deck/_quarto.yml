@@ -1,0 +1,7 @@
+# The gallery deck: a beamer slide deck, as presentations and education's
+# _slides are.
+project:
+  type: default
+  output-dir: _output
+
+format: house-beamer

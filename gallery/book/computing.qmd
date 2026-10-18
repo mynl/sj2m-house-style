@@ -1,0 +1,20 @@
+# Computing a Distribution {#sec-computing}
+
+## The compound Poisson
+
+An aggregate loss is a random sum $A = X_1 + \cdots + X_N$ of a random number of claims. When $N$ is
+Poisson with mean $\lambda$, the characteristic function of $A$ is
+$$
+\phi_A(t) = \exp\bigl(\lambda(\phi_X(t) - 1)\bigr),
+$$
+and the moments follow by differentiating it: $\mathsf{P}A = \lambda \mathsf{P}X$, and the variance
+of $A$ is $\lambda \mathsf{P}X^2$. The coefficient of variation therefore falls like $\lambda^{-1/2}$
+as the book grows, which is the law of large numbers at work on an insurance portfolio.
+
+## Three checks
+
+A computed distribution is checked against what is known about it before it is trusted.
+
+- The computed mean and variance match the closed forms to the precision of the grid.
+- The probability of no claim, $e^{-\lambda}$, appears as an atom at zero.
+- For a subexponential severity the far tail of $A$ follows $\lambda \Pr(X > x)$.

@@ -1,0 +1,23 @@
+---
+title: "A Note on Random Sums"
+subtitle: "A gallery note for the house style"
+author: "Stephen J. Mildenhall"
+date: 2026-10-18
+format:
+  house-html:
+    theme: cosmo
+  house-pdf: default
+---
+
+A note in the tree is a standalone document with no `_quarto.yml`, rendered in both formats when it is
+headed for the blog. Quarto looks for a standalone document's extensions in its own directory and in no
+other, so this note carries its own copy of the kit. In HTML the house sets the code, DecL, table and
+figure treatment, and leaves the theme and the fonts to the note, which here takes `cosmo`.
+
+## The compound Poisson
+
+When the claim count $N$ is Poisson with mean $\lambda$ and the claims are independent with a common
+distribution, the total $A = X_1 + \cdots + X_N$ has mean $\lambda \mathsf{P}X$ and variance
+$\lambda \mathsf{P}X^2$. Its coefficient of variation falls like $\lambda^{-1/2}$, so a large book is
+relatively less volatile than a small one, until parameter risk, which no volume diversifies, takes
+over.

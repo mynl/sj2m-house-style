@@ -1,0 +1,17 @@
+title: House
+author: Stephen J. Mildenhall
+# The single source of the kit's version. Each installed copy carries it, and
+# tools\check-house.ps1 compares every copy under D:\Projects against this one.
+version: 1.0.0
+quarto-required: ">=1.10.0"
+contributes:
+  formats:
+    # A document writes `format: house-pdf`, `house-html` or `house-beamer`.
+    # Anything set here is a default: a project's _quarto.yml, a profile, or a
+    # document's front matter overrides it.
+    common: {}
+    pdf:
+      pdf-engine: tectonic
+    html: {}
+    beamer:
+      pdf-engine: tectonic

@@ -1,0 +1,547 @@
+# Plan: one house style for every Quarto document
+
+Status: final 2026-10-15, awaiting approval. Not executed. Revised the same day with Steve's rulings
+on the notes directories, relayed from the archivum session (rulings 14 to 16), which approval of
+this plan confirms. Revised 2026-10-18 with rulings 17 to 19: a review pause after the kit, and two
+housekeeping fixes run first. The survey was rechecked that day and nothing in it had moved.
+
+## Goal
+
+Every document under `D:\Projects` that Quarto renders should look like every other one, apart from
+what its target requires: an article, a book, a slide deck, or a web page. The same fonts, page,
+code treatment, DecL coloring, tables, figures and citation style apply throughout. A reader moving
+from a paper to a book to a deck should see one house.
+
+The means is a single Quarto extension, `house`, kept in its own repository at
+`D:\Projects\house-style` and installed into each project with `quarto add`. Each project commits
+its installed copy, so it still builds from a clone. The extension's version number, together with
+a check script, keeps the copies in step. A project can still override any house setting where it
+must.
+
+## Rulings (Steve, 2026-10-15 and 2026-10-18)
+
+1. **Paper: A4.**
+2. **Body: 11pt.** Twelve point and double spacing, where a journal demands them, live in a
+   per-paper submission profile and are not part of the house look.
+3. **Formats.** PDF is the primary reading format. The two monographs and the notes headed for the
+   blog render both PDF and HTML; the papers render PDF only. Turning HTML on or off for a project
+   is a one-line change to its `_quarto.yml`.
+4. **greater_tables.** Install it editable from `V:\dev\greatest-tables` by hand now, never
+   committed. Once 7.x is on PyPI, every project requires the published release.
+5. **DecL follows aggregate Loss Lab (aLL) exactly**, in its palette and in how words are classed.
+   Distribution names such as `lognorm` and `poisson` are keywords in bold steelblue, as aLL shows
+   them.
+6. **Fonts.** They must look good, work on any machine, and not be Latin Modern, the TeX default.
+   Claude was asked to recommend; the choice is under "Fonts".
+7. **Scope: every Quarto document in the tree, including `education` and the existing notes.**
+8. **Out of scope, and not touched in any way:** everything under `D:\Projects\Websites\`,
+   `KOG-blog`, and `sell-sheet`.
+9. **All PDFs agree.** In HTML the house sets only the code, DecL, table and figure treatment. Body
+   fonts and the Bootstrap theme stay with each project, so that a note headed for the blog does not
+   drift away from the blog.
+10. **No irreversible steps.** Tables that `qd` prints as text stay as text. Nothing is deleted from
+    a directory that is not under git.
+11. **Environments.** A project that gets its own environment gets it as a `.venv` symbolic link to
+    `V:\uv\venvs\<project>`, per `D:\Projects\CLAUDE.md`. **No environment directory ever sits on
+    D:.**
+12. **The house citation style ships in the extension**, and any project can override it.
+13. **`PMIR` has two parts, `Python` and `monograph`.** `PMIR\monograph` becomes a git repository
+    before it is migrated. `PMIR\Python` is not touched.
+14. **`D:\Projects\notes` and `D:\Projects\aggregate\notes` are containers, not projects.** Each
+    subdirectory is a separate project: one note, with its own scope, files and environment. The
+    rule "Every project builds from a clone" covers each note, as far as a note can satisfy it. The
+    instruction files only imply this today, so [rules] states it.
+15. **`notes\HIG-Q3-2008-Call` moves to the current protocol.** Its `CLAUDE.md` still warns that the
+    directory says Q2, which is no longer true, and its `.venv` links to
+    `V:\uv\venvs\HIG-Q2-2008-Call`, the old name. Steve renamed its Claude project folder under
+    `~\.claude\projects` to the Q3 name by 2026-10-18.
+16. **`notes\insurable-risk-portfolios` is in scope.** Another agent worked on it without knowing
+    the house rules. It has no `CLAUDE.md`, is not under git, and carries its own `prefob.tex` copy.
+    That agent was shut down by 2026-10-18, so the note migrates in its turn with no wait.
+17. **One pause, after the kit.** Execution stops at [house-review], once the kit and its gallery
+    are built. No project is migrated, and no instruction file is edited, until Steve has looked at
+    the gallery and said go. The figure faces are chosen there.
+18. **`aggregate\recitations\.venv` is fixed first**, ahead of the kit, rather than at
+    [migrate-books].
+19. **`education` drops "Laboratory".** Every use that names the front end becomes "aggregate Loss
+    Lab" or aLL, as `D:\Projects\aggregate\CLAUDE.md` requires. This is a naming fix, not part of
+    the house look, and it is its own commit.
+
+## Where it lives, and why it is an extension
+
+The kit lives at `D:\Projects\house-style`, not under `D:\Projects\aggregate`, because it governs
+every writing project in the tree. The second-largest Quarto book here, `PMIR\monograph`, has
+nothing to do with the `aggregate` family. The pointer to the kit belongs in
+`D:\Projects\CLAUDE.md`.
+
+The kit cannot be a directory of shared files that each project references by path. The rule "Every
+project builds from a clone", adopted 2026-10-15 in `D:\Projects\aggregate\CLAUDE.md`, forbids a
+build from reading anything outside its repository. A Quarto extension is copied into the project's
+`_extensions\` directory and committed with it, which is what that rule needs. The copies can drift.
+The defense is the version every copy carries in `_extension.yml`, and `check-house.ps1`, which
+reports any copy that is behind.
+
+### What the spike verified
+
+These were tested on 2026-10-15 in scratch projects with Quarto 1.10.18 and tectonic 0.17.0. Nothing
+was written into any real project.
+
+- **Custom formats work in books and articles.** An extension contributing `house-pdf` and
+  `house-html` rendered a two-chapter book in both formats and a standalone article. Its
+  `include-in-header` file loaded, and so did a `highlight-style` theme, a `syntax-definitions` file
+  and a `csl` file placed under the extension's `common` key.
+- **The extension must name a KOMA class.** A standalone article with no `documentclass` falls back
+  to `article`, and the house preamble's `\addtokomafont` then fails as an undefined control
+  sequence. The extension therefore sets `scrartcl` by default.
+- **Overrides work.** A document that set `papersize: letter`, `fontsize: 12pt` and its own `csl`
+  got exactly those, while one that set nothing got A4 and the house style. Project and profile
+  settings take precedence over the extension in the same way.
+- **`quarto add <local directory>` installs the extension** into `_extensions\house\`. Running it
+  again updates the copy.
+- **A standalone `.qmd`** with no `_quarto.yml` finds `_extensions\` only in its own directory, not
+  in a parent directory (`inputExtensionDirs` in `quarto.js`). Each note directory therefore needs
+  its own copy.
+- **The fonts come from tectonic's bundle, with no system font.** STIX Two Text (four faces), STIX
+  Two Math, Fira Sans, Fira Math and DejaVu Sans Mono were all embedded, as `pdffonts` confirmed.
+- **DecL is colored natively in PDF and HTML.** A ```` ```decl ```` fence was colored by a `decl.xml`
+  syntax file together with a theme in the aLL palette. The syntax file was the one already
+  generated for the blog. A Python cell running `display(Markdown("```decl\n...\n```"))` got exactly
+  the same coloring. Displaying a program therefore needs neither Pygments nor `\PY` macros.
+- **One bundle carrying both HTML and LaTeX resolves correctly for each format.** In a single
+  two-format render, an object that published `text/html`, `text/latex` and `text/plain` came out
+  as LaTeX in the PDF and as HTML in the web page. This matches `displayDataMimeType` in
+  `quarto.js`. The stale `QUARTO_FIG_FORMAT` problem described in `D:\Projects\CLAUDE.md` therefore
+  disappears for tables once GT publishes all three. The module docstring of
+  `greater_tables/render/notebook.py` says such a bundle renders nothing. That is wrong for current
+  Quarto, and it should be corrected in greater_tables, outside this plan.
+
+## Current state, surveyed 2026-10-15, rechecked 2026-10-18
+
+| Project | Git | Target | Page | Preamble and style module | Tables | Code and DecL | Mono |
+|---|---|---|---|---|---|---|---|
+| `aggregate\reproductions` (1.20.0) | yes | book, PDF | scrreprt 11pt letter 1in | `prefob.tex` copy, `bookstyle.py` | GT, house rules 1–2 | Pygments `friendly` | Consolas |
+| `aggregate\recitations` (1.6.2) | yes | book, PDF | same | identical copies | mostly `qd` text (106 calls) | same | Consolas |
+| `aggregate\aas-2` | yes | article, PDF | scrartcl 11pt letter 1in | merged `prefob.tex`, `paperstyle.py` (rules 1–4, `receipt`) | GT 6.0 (worktree `.venv`) | same | Consolas |
+| `aggregate\fourier`, `fft`, `manifesto` | yes | article, PDF + HTML | scrartcl 12pt, A4 by KOMA default | `notes\prefob.tex` by relative path | none yet | none yet | Latin Modern |
+| `aggregate\monograph` | yes | book, PDF + HTML | scrbook 11pt A4 2.5cm | its own lineage | `qd` text (257), GT (9) | DecL inside Python strings | Consolas |
+| `aggregate\education` | yes | report, PDF + HTML | scrreprt 11pt letter | none | none | plain fences | default |
+| `aggregate\education\_slides` | yes | beamer | default theme | `beamer-style.tex` | none | none | default |
+| `aggregate\presentations` | yes | beamer | metropolis, orchid, 11pt | `agg-beamer.tex`, `bold-table-headers.lua` | GT 7 dev | none | Consolas |
+| `aggregate\notes\*` (12 directories) | 1 of 12 | standalone `.qmd`, mixed | KOMA default, mostly A4 | `..\prefob.tex`, an inline header, or nothing | GT with inline budgets of 46em and 39.6em | none | Latin Modern |
+| `aggregate\secondary-uncertainty` | no | HTML note | | | | | |
+| `PMIR\monograph` | **no** | book, PDF + HTML | scrreprt 12pt A4 twoside 1in, **lualatex** | `prefobnicate-new.tex`, `pmir-gt-format.yaml`, `pmir.format.qd` | GT | | |
+| `notes\penn-tables` | yes | PDF + HTML | scrartcl 10pt 0.7in | inline header | GT | | |
+| `notes\HIG-Q3-2008-Call` | no | HTML; the chart is drawn by `make-chart.py`, outside Quarto | | | | | |
+| `notes\insurable-risk-portfolios` | no | PDF + LaTeX + HTML, `execute: enabled: false`; `pentagon_lab.py` writes `figures\` and `tables\` outside Quarto | scrreprt 10pt A4 22mm | own 217-line `prefob.tex`, `figure-formats.lua`, `article.css`, `render_article.py` | static, from `tables\` | `highlight-style: none` | default |
+
+Some things are already common to every project. Every one renders through tectonic, except
+`PMIR\monograph`. The body font is Latin Modern everywhere. No project sets `highlight-style`, so
+Python gets Quarto's default `arrow`. `greater_tables` is split between two emitters: 7.0 dev, which
+emits `tabular`, in the books, the decks and `tails-and-mixing`; and the 6.0 release, which emits a
+tikz `matrix`, in the worktree `.venv` and in `education`. The worktree `.venv` is the environment
+`aas-2`, `monograph` and the three papers run on.
+
+Environments on D: are links to `V:\uv\venvs\` (education, presentations, reproductions,
+`tails-and-mixing`, `HIG-Q3-2008-Call`), with one exception. **`aggregate\recitations\.venv` is a
+real directory**: 168 KB, created 2026-10-15 at 13:21, prompt `aggregate-recitations`, ignored by
+git. It holds an interpreter stub, the activation scripts and no packages. Recitations has no `.venv`
+link and reaches `V:\uv\venvs\aggregate-recitations` only through `UV_PROJECT_ENVIRONMENT`, which
+`render.ps1` sets, so any `uv` command run in the directory without the variable creates a fresh
+environment on D:. That is almost certainly what happened. It is fixed first, in
+[recitations-venv].
+
+## The house
+
+### Fonts
+
+| Role | Documents | Slides | HTML |
+|---|---|---|---|
+| text | STIX Two Text | Fira Sans | the project's theme |
+| math | STIX Two Math | Fira Math | MathJax |
+| headings | STIX Two Text, bold (KOMA `disposition` set to `\rmfamily`) | Fira Sans | the project's theme |
+| code | DejaVu Sans Mono, matched to the lowercase height | DejaVu Sans Mono | the project's theme |
+| figures | see "Figures" | | |
+
+STIX Two is designed for scientific publishing, with text and math drawn as a matched pair. It is
+the successor to the STIX fonts that publishers such as Wiley set books in. Fira Sans is the face
+the metropolis beamer theme was drawn for, and Fira Math matches it. DejaVu Sans Mono is already the
+family standard: on `recitations` every glyph was present and the page count was unchanged. All
+these faces are in tectonic's bundle, so none depends on the machine.
+
+The Greek letters in text that forced `newunicodechar` maps in `aas-2` and `monograph` (κ, ϕ) are
+present in both STIX Two Text and DejaVu Sans Mono. A map entry survives only if a render log shows
+`Missing character` without it.
+
+### Page
+
+- Documents use A4 paper, an 11pt body and 2.5cm margins all round, one-sided. That gives a text
+  block 16.0cm, or 455pt, wide.
+- Articles use `scrartcl`, the extension's default. Books use `scrreprt`, because a one-sided report
+  has no blank pages before chapters on screen; a book sets `documentclass: scrreprt` in its
+  `_quarto.yml`.
+- Figures and tables do not float away from the code that makes them. The house takes the
+  placement setting the books already use in `reproductions\prefob.tex`.
+- Any house setting can be overridden in a project's `_quarto.yml` or in a document's front matter.
+  A journal's demands (12pt, double spacing, its CSL file) go in a submission profile,
+  `_quarto-submission.yml`, rendered with `quarto render --profile submission`.
+
+### Code
+
+- Code is set at `\footnotesize` in documents, and through the existing `\codesize` dial in slides.
+  Long lines break (`fvextra`, `breaklines`). This applies equally to source and to printed output,
+  including `qd` tables.
+- The `verbatim` redefinition is deferred with `\AtBeginDocument`, because Quarto's tcolorbox
+  callouts undo it otherwise. Only the newer preambles do this today.
+- One theme, `house.theme`, colors every language, so Python and DecL share aLL's palette. The
+  colors come from `V:\dev\aggregate-api\web\src\styles\cm6.css` and `site.css`:
+
+  | Token | DecL (as aLL classes it) | Python | Style |
+  |---|---|---|---|
+  | keyword | every word in aLL's pool except distortion names: `agg`, `sev`, `claims`, `xs`, `lognorm`, `poisson` | `def`, `import`, `for` | `#1f4e8a`, bold |
+  | atom | distortion names: `wang`, `ph`, `tvar` | functions, builtins | `#6a3eaf` |
+  | number | `10`, `1.5` | numbers | `#b87333` |
+  | string | `'gamma'` | strings | `#2e7d32` |
+  | comment | `# ...` | comments | `#8a8f99`, italic |
+  | brackets, operators | | | `#555555` |
+  | everything else | names | names | `#1a1a1a` |
+
+- DecL is highlighted by `decl.xml`, a skylighting syntax definition, which `tools\gen_decl_xml.py`
+  generates from `aggregate.decl_pygments.AggLexer`. The generator is copied from `KOG-blog\dev\`;
+  the blog is not touched and keeps its own copy. It is then changed to class words as aLL does:
+  distortion names (aLL's `distortions` group in `web\src\decl-keywords.json`) are atoms, and every
+  other DecL word, distribution names included, is a keyword.
+- Programs are displayed with `house.show(program)`, which emits a ```` ```decl ```` fence through
+  `display(Markdown(...))`. This replaces the Pygments `\PY` macro block in every preamble.
+  Documents that build DecL inside Python strings, as `aggregate\monograph` does, are left as they
+  are; that is how those chapters present their programs, and changing it would be content work.
+
+### Tables
+
+- `house.GT` is `greater_tables.GT` with the house style, and it publishes all three types:
+  `mimes=('text/html', 'text/latex', 'text/plain')`. Quarto picks the right one for each format, as
+  the spike verified, so no document needs to pin or detect its target.
+- The width budget is the text width: 41.4em for documents (455pt at 11pt), and the measured frame
+  width for slides, each with a `tikz_scale` of 0.9. A project picks one with
+  `house.configure(target=...)`. The inline budgets in the notes go.
+- Mechanical rules 1 to 4 of `gt-house-style.md` are implemented once, in `house.py`, ported from
+  `paperstyle.py` together with `receipt()`.
+- **`qd` is unchanged.** Frames that `aggregate.qd` (or `pmir.format.qd`) prints as text stay as
+  text. They pick up the house code font and size, and nothing else changes.
+- Markdown pipe tables get bold headers through `bold-table-headers.lua`, copied from
+  `presentations` into the extension as a filter.
+- The preamble loads what the `tabular` emitter needs: `booktabs`, `array`, `tikz` and `xcolor`.
+  greater_tables 7 defines the `\I` strut itself.
+
+### Figures
+
+Matching figure text to the body face is usual in mathematical and statistical work typeset in
+LaTeX: pgfplots does it by default, and Tufte's books use their serif text face in every graphic.
+Sans figure text is usual in commercial and journalistic graphics, where it reads better at small
+sizes, and it is what the `aggregate` style uses now. Both are respectable. What looks wrong is
+mixing the two inside one document.
+
+- `house.mplstyle` is the print style. It starts from `aggregate`'s `data\aggregate.mplstyle`, which
+  remains the screen style for the library and aLL, and replaces its machine-dependent fonts (Segoe
+  UI first) with faces that ship inside matplotlib.
+- **Recommended, to be confirmed by eye at [house-review]:** documents use STIXGeneral with stix
+  mathtext, to match the STIX Two text; slides use DejaVu Sans, a sans to sit under Fira Sans. The
+  gallery renders the same figure both ways on a document page and on a slide. Switching either
+  target afterwards is one line in `house.py`.
+- The style carries no `figure.figsize`. Size comes from `fig-width` and `fig-height` in each
+  format: 6.3 × 3.9 inches in documents, set by the frame in slides.
+- `house.figures()` applies the style. Each project's setup calls it in place of
+  `aggregate.style.use()`.
+
+### Citations
+
+The house CSL file, `journal-of-risk-and-uncertainty.csl`, ships in the extension and is set under
+`common`. A project or document overrides it with its own `csl:`, which the spike verified. The
+build-from-clone rule as written has each project copy the CSL file beside its `references.bib`;
+that copy is no longer needed, and only the `.bib` extract stays per project.
+
+### HTML
+
+`house-html` sets the highlight theme, `decl.xml`, the GT behavior and the figure style. It sets no
+Bootstrap theme and no fonts, which stay with each project (ruling 9).
+
+### Python
+
+`house.py` ships inside the extension, so it travels with the project. Each project keeps a thin
+local module (`bookstyle.py`, `paperstyle.py`, or `style.py` in a note). That module puts the
+extension directory on `sys.path`, using a path derived from its own `__file__`, imports `house`,
+and adds only what is genuinely local, such as the books' recording `build`. A project whose
+chapters sit in subdirectories (`PMIR\monograph\posts\`) derives the root from
+`QUARTO_PROJECT_ROOT`, which Quarto sets for the kernel. `house.py` imports `aggregate` lazily, so
+a project that does not use the package does not need it.
+
+## The repository
+
+```
+D:\Projects\house-style\
+  README.md            what the house is; installing, updating and overriding it in a project
+  CHANGELOG.md
+  pyproject.toml       uv; aggregate, greater_tables, jupyter, matplotlib, pandas
+  .venv                link to V:\uv\venvs\house-style
+  _extensions\house\
+    _extension.yml     the version; formats house-pdf, house-html, house-beamer; common keys
+    house-common.tex   shared by documents and slides: code, tables, deferred verbatim
+    house.tex          documents: KOMA headings, float placement
+    house-beamer.tex   slides: the agg-beamer.tex look, minus what is now in house-common.tex
+    house.theme        highlight theme, aLL palette
+    decl.xml           generated; never edited by hand
+    house.py           GT, show, receipt, figures, configure
+    house.mplstyle
+    bold-table-headers.lua
+    journal-of-risk-and-uncertainty.csl
+  tools\
+    gen_decl_xml.py    writes _extensions\house\decl.xml from aggregate's AggLexer
+    check-house.ps1    see [check]
+  gallery\             four sample projects (article, book, deck, HTML note): the acceptance test
+  tmp\                 gitignored; pre-migration archives of directories not under git
+  dev\                 plans
+```
+
+The version is single-sourced in `_extension.yml`, which is what `quarto add` and Quarto read. It
+starts at 1.0.0, and each step that changes the look bumps the minor version.
+
+## Steps
+
+**kit** steps are commits in `house-style`. **migrate** steps are commits in the project concerned:
+with a version bump where the project is versioned, and as a checkpoint commit where it is not. The
+two housekeeping steps are unversioned commits in `recitations` and `education`. Once the plan is
+approved, steps run without further asking, except that execution stops once, at [house-review]
+(ruling 17).
+
+### Housekeeping, first
+
+Two small fixes, folded in on 2026-10-18. Neither changes how anything looks.
+
+- **[recitations-venv]** In `aggregate\recitations` (ruling 18):
+  - Delete the stray `.venv` directory. It holds no packages and git ignores it, so nothing is lost.
+  - Create the link in its place:
+    `New-Item -ItemType SymbolicLink -Path .venv -Target V:\uv\venvs\aggregate-recitations`. The
+    environment already exists there, and Developer Mode is on, so no elevated shell is needed.
+  - The link is the actual fix. Once it exists, a bare `uv` command in the directory uses the right
+    environment instead of creating a new one on D:. `render.ps1` still sets
+    `UV_PROJECT_ENVIRONMENT` to the same place, so the render is unaffected.
+  - In `recitations\CLAUDE.md`, the environment bullet says there is no `.venv` link; it now says
+    there is one, beside the variable. In `dev\plan-build-from-clone.md`, the [deps] item that
+    creates the link is marked done by this step, so that plan does not repeat it.
+  - Acceptance: `dir /AL` lists `.venv` as a link to `V:\uv\venvs\aggregate-recitations`; with
+    `UV_PROJECT_ENVIRONMENT` unset, `uv run --no-sync python -c "import os, sys;
+    print(os.path.realpath(sys.prefix))"` prints that path.
+  - One commit, of the two instruction and plan edits: `record the .venv link to the V: environment`.
+- **[education-name]** In `aggregate\education` (ruling 19). Outside `dev\` and `proposal\`, there
+  are 80 uses in 33 files (counted 2026-10-18):
+  - "aggregate Loss Laboratory" (32 uses) becomes "aggregate Loss Lab".
+  - "the Laboratory" and the other capitalized short forms (29) become aLL: "paste each into aLL
+    and press Build", "aLL's grid controls".
+  - Lowercase "laboratory" (19) names the front end in every instance found. The ten headings "The
+    laboratory illustration" become "The aLL illustration", and their `sec-mN-all` anchors are left
+    alone, so no cross-reference moves. The slide titled "The laboratory" in `_slides\cover.qmd`
+    becomes "The aggregate Loss Lab". Prose uses become aLL.
+  - The full name is used where a document first introduces the front end, and aLL after that.
+  - `dev\` and `proposal\` are not touched, because they record decisions as they were made.
+  - `AGENTS.md` says that the modules "as submitted" use the old wording. That note is rewritten to
+    name the last commit carrying the old wording, so the submitted text stays one checkout away.
+  - Acceptance: `rg "[Ll]aborator"` outside `dev\` and `proposal\` finds only that note; a render
+    in both formats shows no new warnings.
+  - One commit: `rename aggregate Loss Laboratory to aggregate Loss Lab throughout`.
+
+### Building the kit
+
+- **[kit]** `git init` the repository. Add the skeleton, `pyproject.toml`, the `.venv` link,
+  README, CHANGELOG, `.gitignore` (including `tmp\`) and the gallery projects. The extension
+  starts with the format keys only. 1.0.0.
+- **[fonts-page]** Fonts, page, classes, headings, float placement, the citation style, and the
+  submission profile pattern demonstrated in the gallery article. Remove the `newunicodechar` map
+  except for characters a gallery render log reports missing. 1.1.0.
+- **[code]** `house-common.tex`, with the deferred verbatim, footnote-size code and line breaking;
+  and `house.theme`. 1.2.0.
+- **[decl]** Copy `gen_decl_xml.py` from `KOG-blog\dev\` and change it to class words as aLL does
+  (ruling 5). Generate `decl.xml` and add `house.show`. Acceptance: the gallery shows a fenced
+  program and a `show()` program colored identically in PDF, HTML and beamer, matching the same
+  program in aLL. 1.3.0.
+- **[tables]** `house.py`: `GT`, `configure`, rules 1 to 4, `receipt`; and the lua filter.
+  Acceptance: the gallery book, rendered in both formats with the jupyter daemon left on, shows a
+  typeset `tabular` table in the PDF and an HTML table in the web page, and a `qd` frame as
+  footnote-size text in both. 1.4.0.
+- **[figures]** `house.mplstyle`, `house.figures`, and the figure sizes in the formats. The gallery
+  shows the same figure in the serif and the sans variant, on a document page and on a slide, for
+  the choice at [house-review]. Until then documents use serif and slides sans. 1.5.0.
+- **[html]** `house-html`. 1.6.0.
+- **[beamer]** `house-beamer` and `house-beamer.tex`, built from `presentations\agg-beamer.tex`
+  with Fira fonts. The gallery deck has a title, a section, code, a DecL program, a GT table and a
+  figure. 1.7.0.
+- **[check]** `tools\check-house.ps1`, tooling only and without a bump. It lists every installed
+  copy under `D:\Projects` with its version against the kit. It flags any `.venv` under
+  `D:\Projects` that is not a symbolic link into `V:\uv\venvs\`. It reports any remaining
+  `prefob*.tex` reference or `\PY` block. It never descends into `Websites\`, `KOG-blog\` or
+  `sell-sheet\`.
+- **[house-review] Execution stops here** (ruling 17). Claude reports, then waits. Steve looks at
+  the gallery: the article and the book in PDF, the book's web page, and the deck; a DecL program
+  beside the same program in aLL; and the serif and sans figure variants. Steve chooses the figure
+  face for each target and names anything else to change. Changes are made in the kit, with a bump
+  where they change the look. No project is migrated, and [rules] does not start, until Steve says
+  go.
+- **[rules]** Instruction files, each an unversioned commit where the file is under git:
+  - `D:\Projects\CLAUDE.md`: a new section on the house extension: every Quarto project uses it,
+    updates it with `quarto add D:\Projects\house-style`, and overrides it where needed. The
+    "greater_tables under PDF" section is rewritten. Its tikz `matrix` text and 46em budget are out
+    of date, and the three-type bundle replaces its rule about stale `QUARTO_FIG_FORMAT`.
+  - `D:\Projects\aggregate\CLAUDE.md`: the font block under "Every project builds from a clone"
+    becomes a pointer to the extension, and the CSL copy is dropped from the bibliography bullet.
+  - `~\.claude\gt-house-style.md`: the mechanical rules now live in `house.py`, and rule 1
+    describes the three-type bundle.
+  - The notes containers (ruling 14):
+    - In the tree table of `D:\Projects\CLAUDE.md`, the `notes/` row says it is a container whose
+      subdirectories are separate notes, each with its own scope. The `aggregate/` row says the
+      same of its `notes\`.
+    - `D:\Projects\notes\CLAUDE.md`, after the introduction, says: each subdirectory is a separate
+      project, one note with its own scope and files; work within one note, and do not move
+      material between notes or treat the directory as one body of work unless asked. It also gains
+      the two missing table rows. `HIG-Q3-2008-Call`: a note on The Hartford's Q3 2008 earnings
+      call, with an HIG versus SPY price chart, likely headed for the blog on 2026-10-29.
+      `insurable-risk-portfolios`: *When insurance works: keeping A²E² in balance*, a working
+      article plus a Python lab for economically workable insurance portfolios (the insurance
+      pentagon).
+    - `D:\Projects\aggregate\CLAUDE.md` says that `notes\` is a container, not a project, and that
+      each subdirectory is a separate note covered by "Every project builds from a clone". After
+      [migrate-notes] the notes share nothing, so the sentence does not mention `prefob.tex`.
+
+### Migrating the projects
+
+Every migration does the same things:
+
+- run `quarto add D:\Projects\house-style`;
+- change `format: pdf` to `house-pdf`, and likewise for `html` and `beamer`, keeping only
+  target-specific keys and any deliberate overrides;
+- stop referencing the local preamble, the Pygments block, the font keys, `highlight-style` and any
+  inline GT budget;
+- reduce the local style module to the thin layer;
+- switch `show` to the house version. `qd` calls are left alone.
+
+**Inside a git repository**, files the project no longer references are deleted in the same commit,
+which is reversible. **In a directory not under git** (11 of the 12 `aggregate\notes` directories,
+`aggregate\secondary-uncertainty`, `notes\HIG-Q3-2008-Call` and `notes\insurable-risk-portfolios`),
+the directory is first archived as a dated zip in `house-style\tmp\pre-migration\`, and nothing is
+deleted. Files that are no longer
+referenced, chief among them `aggregate\notes\prefob.tex`, are listed in the execution log for
+Steve to remove by hand.
+
+**Environments (YELL accepted).** A project that executes code needs `greater_tables` 7 and the
+house's dependencies in an environment of its own, always as a `.venv` link to
+`V:\uv\venvs\<project>` (ruling 11). It is set up the way the build-from-clone rule prescribes, so
+that its later plan has nothing to undo: a `pyproject.toml` with dependencies from PyPI, and
+`greater_tables` 7 installed editable by hand for now (ruling 4). The environments created here
+are:
+
+- `aas-2` and `aggregate\monograph`, which leave the worktree's `.venv`;
+- one per note that executes Python and has none, since each note is its own project (ruling 14):
+  `cao-wang`, `credit-impact-of-reinsurance`, `picks`, `ruin-probabilities` and `technical-notes`
+  under `aggregate\notes`. `sparre-andersen` has a `pyproject.toml` but no link, and gets the link.
+  `tails-and-mixing` already complies. A note renders with `uv run quarto render` from its own
+  directory;
+- `PMIR\monograph`.
+
+The three papers get theirs when they first execute code. Each migration is accepted on the same
+checks: `pdffonts` lists only the house faces; the render log has no `Missing character`;
+`check-house.ps1` shows the current version and no stray environment; and a look at the first
+chapter beside the gallery shows nothing different.
+
+In order:
+
+1. **[migrate-papers]** `fourier`, `fft`, `manifesto`: format only, since they have no code yet.
+   PDF only, with a submission profile each (for NAAJ: 12pt, double spacing). Each project's
+   `plan\plan.md` decision log records that its earlier decision on 12pt "across the family" now
+   lives in that profile.
+2. **[migrate-books]** `recitations`, then `reproductions`.
+   - The `recitations\.venv` link is already in place, from [recitations-venv].
+   - Coordinate with `recitations\dev\plan-build-from-clone.md`. If that plan has landed, delete
+     its font block and its CSL copy. If it has not, its [font] step and its CSL copy are dropped
+     from it.
+   - `render.ps1` adds the installed house version to the environment fingerprint, so updating the
+     extension forces a fresh render.
+   - Recitations 1.7.0 and Reproductions 1.21.0, or the next free minor.
+3. **[migrate-aas-2]** `paperstyle.py` shrinks to the thin layer, since `house.py` was ported from
+   it.
+4. **[migrate-monograph]** `aggregate\monograph`: `scrbook` becomes `scrreprt`. Its `qd` text
+   tables and its DecL in Python strings stay as they are.
+5. **[migrate-decks]** `presentations`, then `education\_slides`. `agg-beamer.tex` and
+   `beamer-style.tex` are deleted, since both are under git.
+6. **[migrate-education]** The report and the handouts. The naming fix has already landed, at
+   [education-name].
+7. **[migrate-pmir]** `PMIR\monograph`:
+   - Extend the existing `.gitignore` to cover the built output and caches: `docs\`, which is the
+     `output-dir`; `*_files\`; `.jupyter_cache\`; `.quarto\`; `.venv`; and the LaTeX byproducts,
+     including the generated `Pricing-Multi-period-Insurance-Risk.tex`.
+   - Check the staged list for data, then `git init` and commit the current state unchanged, so
+     that everything after it is reversible.
+   - Then migrate. lualatex becomes tectonic. The book's environment installs `pmir` editable from
+     `..\Python\pmir_package`, which is read and never modified. Retire `prefobnicate-new.tex` and
+     `pmir-gt-format.yaml` after checking what they carry. Per the tree rules, the local
+     `uber-library.bib` and `style.csl` give way to the shared library and the house style. Chapters
+     in `posts\` find `house.py` through `QUARTO_PROJECT_ROOT`.
+   - If the book is ever published from `docs\` through GitHub Pages, that decision reverses the
+     ignore rule for `docs\`, and Steve makes it.
+8. **[migrate-notes]** Every directory under `aggregate\notes\`, `aggregate\secondary-uncertainty`,
+   and under `notes\`: `penn-tables`, `HIG-Q3-2008-Call` and `insurable-risk-portfolios`. Each note
+   is its own project and gets its own extension copy, because standalone files do not search
+   parent directories. That also makes each note self-contained, since nothing it renders reaches
+   into `..\prefob.tex` any more. That is the part of the clone rule a note can meet even before it
+   has a repository.
+   - `HIG-Q3-2008-Call` (ruling 15): rebuild its environment as `V:\uv\venvs\HIG-Q3-2008-Call` with
+     `uv sync`, and point the link there. List the old `HIG-Q2-2008-Call` environment for Steve to
+     remove. Rewrite its `CLAUDE.md` to drop the stale Q2 caution and name the new environment.
+   - `insurable-risk-portfolios` (ruling 16): the agent that worked here has been shut down, so the
+     note migrates in turn. Its `prefob.tex`, `highlight-style: none` and the 10pt, 22mm page give
+     way to the house. The render does not execute code, so the note needs no environment for this
+     plan; `pentagon_lab.py`, which writes its figures and tables, runs outside Quarto, and giving
+     it an environment of its own is outside this plan. Its `figure-formats.lua`, which swaps an SVG for its PDF companion, and
+     its `article.css` are the note's own business and stay. Rendered output written beside the
+     source (`index.html`, `index.pdf`, `index.tex`) is listed for Steve, not deleted. Bringing
+     that agent under the house rules (a `CLAUDE.md`, or an `AGENTS.md` for a non-Claude tool, per
+     the tree's rule on other agents) is separate work, outside this plan.
+
+## Acceptance for the plan as a whole
+
+1. `check-house.ps1` lists every Quarto project in scope at the current version, reports no `.venv`
+   on D: that is not a link, and finds no live reference to a `prefob*.tex`, `agg-beamer.tex` or
+   `beamer-style.tex`, and no `\PY` block.
+2. `pdffonts` on every PDF lists only STIX Two Text, STIX Two Math, Fira Sans, Fira Math and DejaVu
+   Sans Mono: no Latin Modern and no Consolas.
+3. A DecL program looks the same in a paper, a book, a deck, a web page and aLL.
+4. One page of each kind (article, book chapter, slide), printed side by side, reads as one house.
+5. Nothing under `Websites\`, `KOG-blog\`, `sell-sheet\` or `PMIR\Python\` has changed.
+
+## Risks
+
+- **DecL has two tokenizers.** `decl.xml` is generated from `AggLexer` and classed by aLL's
+  `distortions` group, so a new keyword means regenerating `decl.xml` and bumping the kit. The
+  blog's copy of the generator goes stale until the blog is brought in, which is Steve's call.
+- **The freeze cache does not know the extension changed.** The books' fingerprint covers it after
+  [migrate-books]. Every other project needs a fresh render after a kit update, which the README
+  must say.
+- **Font metrics move pages.** STIX Two sets tighter than Latin Modern, and A4 changes the measure.
+  Page numbers quoted in plans and CHANGELOGs will go stale. That is expected, not a regression.
+- **Shared formats can surprise.** A setting changed in the kit changes every project at its next
+  `quarto add`. That is the point of the kit, and it is also why each update is a deliberate act in
+  each project rather than an automatic one.
+
+## Execution log
+
+Execution started 2026-10-18 on Steve's `/execute-plan`, which approves the plan.
+
+### Review findings and divergences
+
+- **Ruling 4's condition has already been met.** `greater_tables` 7.0.0 has been on PyPI since 2026-10-15, and it is identical to `V:\dev\greatest-tables` at HEAD (`fe22956`, the 7.0.0 commit, with only untracked notes beside it). By the ruling's own second sentence, the kit requires `greater_tables>=7.0.0` from PyPI, and nothing is installed editable. `aggregate` 1.2.0, which PyPI serves, carries everything the kit uses: `decl_pygments.AggLexer`, `style`, `qd`, and `format_program(trailer=...)`. The "Environments" paragraph under "Migrating the projects" should therefore read "from PyPI", not "editable by hand".
+- **Ruling 20 (Steve, 2026-10-18): the DecL word set is the union.** AggLexer does not know the distortion names: `wang`, `ph`, `tvar` and the rest of aLL's `distortions` group appear in none of its states. The two pools also differ. aLL colors 20 words that AggLexer lacks (`mean`, `shape`, `scale`, `share`, `in`, `wt`, ...), and AggLexer has 139 that aLL lacks (`reinstatements`, `exposure`, `prem`, about 100 scipy names). Ruled: keywords are AggLexer's words together with aLL's pool, and atoms are aLL's `distortions` group. `gen_decl_xml.py` reads aLL's `decl-keywords.json` from a path given as an argument. aLL's lexical rules govern everything else: `agg.X` is a plain name, operators are plain, brackets are `#555555`, `inf` is a keyword, and any `{...}` is a string.
+- **A finding for aLL, outside this plan.** `decl-mode.js` lowercases a word before looking it up, but the pool lists `biTVaR` in mixed case, so aLL never colors it. `decl.xml` matches case-insensitively, so it colors `biTVaR` as an atom.
+- **A conflict for [house-review]: acceptance 2 and the figure faces.** Matplotlib embeds its own faces in every PDF figure. These are STIXGeneral for the serif variant and DejaVu Sans for the sans variant, and neither one is STIX Two. Matplotlib cannot reach the copies of STIX Two in tectonic's bundle on another machine. Acceptance 2 therefore needs to admit the figure face that is chosen.
+
+### Steps
+
+- **[recitations-venv]** Done, recitations `4e20bee`. The first attempt ran `New-Item` under Windows PowerShell 5.1, which refuses a symbolic link without elevation even in Developer Mode. The bare `uv run` that followed then built a fresh `.venv` on D:, which demonstrates the defect this step fixes. That `.venv` was removed, and the link was made from PowerShell 7. Both acceptance checks pass: `dir /AL` shows `<SYMLINKD> .venv [V:\uv\venvs\aggregate-recitations]`, and the `realpath` check prints `V:\uv\venvs\aggregate-recitations` with the variable unset.
+- **[kit]** Divergences:
+  - `tools\render-gallery.ps1` is added. It runs `quarto add` of the working kit into each gallery project and renders it. Each gallery project needs its own copy (a standalone note cannot see a parent's `_extensions\`), so the copies in the gallery are gitignored as churn rather than committed four times over.
+  - `pyproject.toml` carries `version = "0.0.0"`, because uv refuses a `[project]` table without one. A dynamic version makes uv write `egg-info` into the repository. The comment there says the kit's version lives in `_extension.yml`.

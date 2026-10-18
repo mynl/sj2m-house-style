@@ -1,0 +1,55 @@
+# house-style
+
+One house style for every Quarto document under `D:\Projects`: papers, books, slide decks and notes.
+It is a Quarto extension, `house`, which each project installs into its own `_extensions\` directory
+and commits, so a project still builds from a clone with nothing outside its repository.
+
+## What the house sets
+
+The extension contributes three formats, `house-pdf`, `house-html` and `house-beamer`. Each setting
+below is a default, and a project or document can override any of them.
+
+## Using it in a project
+
+Install or update the kit from the project's root directory, or, for a standalone note with no
+`_quarto.yml`, from the note's own directory, since Quarto looks for a standalone document's
+extensions there and nowhere else:
+
+```powershell
+quarto add D:\Projects\house-style
+```
+
+Then name the house formats in `_quarto.yml` or the front matter:
+
+```yaml
+format:
+  house-pdf: default
+  house-html: default
+```
+
+Commit the installed `_extensions\house\` with the project. Updating is the same command, run
+deliberately in each project: a kit change reaches a project only when that project takes it.
+**After an update, render fresh.** The freeze cache keys on a document's source, not on the
+extension, so frozen output keeps the old look until it is discarded.
+
+### Overriding
+
+A setting in a project's `_quarto.yml`, in a profile, or in a document's front matter beats the
+house. A journal's demands go in a submission profile, `_quarto-submission.yml`, rendered with
+`quarto render --profile submission`.
+
+## The gallery
+
+`gallery\` holds four sample projects: an article, a two-format book, a slide deck, and a standalone
+note. They are the kit's acceptance test. `tools\render-gallery.ps1` installs the working kit into
+each with `quarto add` and renders it; the installed copies and the output are gitignored.
+
+## Prerequisites
+
+Quarto 1.10 or later, tectonic, uv, and PowerShell 7. `uv sync` builds the Python environment the
+gallery and the tools run in.
+
+## Versions
+
+The version is single-sourced in `_extensions\house\_extension.yml`. Each change to the look bumps
+the minor version, and `CHANGELOG.md` records what changed.

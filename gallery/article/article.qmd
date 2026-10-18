@@ -1,0 +1,64 @@
+---
+title: "The Distribution of Aggregate Losses"
+subtitle: "A gallery article for the house style"
+author: "Stephen J. Mildenhall"
+date: 2026-10-18
+abstract: |
+  This article exists to be looked at. It carries every element a paper in the tree uses (headings,
+  mathematics, lists, a footnote, a table, code, a DecL program and a figure) so that one render shows
+  how the house sets each of them. The subject is the compound Poisson distribution, chosen because
+  every paper in the family returns to it.
+number-sections: true
+---
+
+# Introduction
+
+An aggregate loss is a random sum. A portfolio produces a random number of claims $N$ in a year, and
+the claims have independent, identically distributed sizes $X_1, X_2, \dots$, independent of $N$.
+The year's total is
+$$
+A = X_1 + \cdots + X_N,
+$$ {#eq-aggregate}
+with $A = 0$ when $N = 0$. When $N$ is Poisson with mean $\lambda$ the distribution of $A$ is called
+compound Poisson. Its moments follow from conditioning on $N$: $\mathsf{P}A = \lambda \mathsf{P}X$, and the
+variance of $A$ is $\lambda \mathsf{P}X^2$, so the coefficient of variation falls like $\lambda^{-1/2}$ as
+the portfolio grows.
+
+The distribution itself has no closed form for most severities, which is why it is computed rather
+than written down. The characteristic function does have one,
+$$
+\phi_A(t) = \exp\bigl(\lambda(\phi_X(t) - 1)\bigr),
+$$
+and the fast Fourier transform turns that identity into an algorithm.[^fft] The method discretizes
+$X$ on a grid of bucket size $b$, transforms, applies the identity pointwise, and inverts.
+
+[^fft]: The transform is exact on the grid; the error lives entirely in the discretization of $X$
+    and in aliasing when the grid is too short to hold the tail of $A$.
+
+# Three properties worth checking
+
+A computed distribution should be checked against what is known about it before it is trusted.
+Three checks cover most of what can go wrong.
+
+1. The mean and variance of the computed $A$ match $\lambda \mathsf{P}X$ and $\lambda \mathsf{P}X^2$
+   to the precision of the grid.
+2. The probability of no claim, $\Pr(A = 0) = e^{-\lambda}$, appears as an atom at zero.
+3. The far tail of $A$ follows the tail of $X$ when the severity is subexponential: for large $x$,
+   $\Pr(A > x) \sim \lambda \Pr(X > x)$.
+
+The table below summarizes how the coefficient of variation and the skewness fall with volume for a
+lognormal severity with CV 2. Its numbers come from the closed-form moments.
+
+| Expected claims | Mean | CV | Skewness |
+|---:|---:|---:|---:|
+| 10 | 100 | 0.7071 | 3.5355 |
+| 100 | 1,000 | 0.2236 | 1.1180 |
+| 1,000 | 10,000 | 0.0707 | 0.3536 |
+
+: Moments of a compound Poisson with lognormal severity, mean 10 and CV 2 {#tbl-moments}
+
+# Conclusion
+
+The checks in the second section are mechanical, and @tbl-moments gives the targets for the first of
+them. Each element of this article returns in the book and the deck, so that the three
+can be laid side by side.

@@ -1,0 +1,25 @@
+# The gallery book: a two-format book, as the monographs are. Books use
+# scrreprt, because a one-sided report puts no blank page before a chapter.
+project:
+  type: book
+  output-dir: _output
+
+book:
+  title: "The House Book"
+  subtitle: "A gallery book for the house style"
+  author: "Stephen J. Mildenhall"
+  date: 2026-10-18
+  chapters:
+    - index.qmd
+    - computing.qmd
+    - exhibits.qmd
+
+number-sections: true
+toc: true
+toc-depth: 2
+documentclass: scrreprt
+
+format:
+  house-pdf: default
+  house-html:
+    theme: cosmo
