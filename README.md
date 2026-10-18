@@ -17,6 +17,8 @@ below is a default, and a project or document can override any of them.
   not depend on the fonts installed on the machine. `\mathsf{P}` takes the math font's sans P.
 - **Citations.** `journal-of-risk-and-uncertainty.csl`, which a project overrides with its own
   `csl:`.
+- **Code.** `house.theme` colors every language in the aggregate Loss Lab palette. In PDF, code and
+  printed output are set at `\codesize` (`\footnotesize` in documents) and long lines break.
 
 ## Using it in a project
 

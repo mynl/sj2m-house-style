@@ -3,6 +3,17 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.2.0] - 2026-10-18
+
+### Added
+
+- One highlight theme, `house.theme`, colors every language in the aggregate Loss Lab palette:
+  keywords bold steelblue, builtins violet, numbers copper, strings green, comments gray italic.
+  It applies in PDF, on slides and on the web.
+- Code and printed output are set at `\footnotesize` on a `#f6f6f6` ground in documents, and long
+  lines break, anywhere if they must. Output arrives through the same settings as code, including
+  the text tables `qd` prints. One macro, `\codesize`, sizes both.
+
 ## [1.1.0] - 2026-10-18
 
 ### Added
