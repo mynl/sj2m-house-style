@@ -27,6 +27,9 @@ below is a default, and a project or document can override any of them.
   `configure(target=...)`. Integer-valued floats print as integers, and error columns print in
   scientific notation. `receipt` formats a mixed-type audit record. Frames that `qd` prints stay as
   text. Pipe tables get bold headers in PDF.
+- **Figures.** `figures()` applies `house.mplstyle` with the target's face: STIXGeneral with stix
+  math in documents, DejaVu Sans on slides, both shipped inside matplotlib. Size comes from the
+  format, 6.3 × 3.9 inches in documents.
 
 ## Python
 

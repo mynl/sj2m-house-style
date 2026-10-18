@@ -110,6 +110,47 @@ off the page.
 print('-'.join(f'{x:.3f}' for x in np.linspace(0, 1, 41)))
 ```
 
+# Figures
+
+The standardized densities of the three books approach the normal as volume grows, and the
+skewness that slows the approach is visible in the right tail. The figure is drawn twice, once in each
+face the house offers, so the two can be compared on a document page. The document face is serif,
+to match the text; the slide face is sans.
+
+```{python}
+#| label: fig-serif
+#| fig-cap: "Standardized densities, serif face (the document default)"
+import matplotlib.pyplot as plt
+from scipy.stats import norm
+from style import figures
+
+books = {lam: build(f'agg L{lam} {lam} claims sev lognorm 10 cv 2 poisson')
+         for lam in (10, 100, 1000)}
+
+def plot_densities():
+    """Standardized densities of the three books against the standard normal."""
+    fig, ax = plt.subplots()
+    for lam, a in books.items():
+        z = (a.xs - a.est_m) / a.est_sd
+        ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
+    zz = np.linspace(-3, 5, 401)
+    ax.plot(zz, norm.pdf(zz), ls='--', c='k', lw=1, label='normal')
+    ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$',
+           ylabel='density', title='Compound Poisson, lognormal severity')
+    ax.legend()
+
+figures()
+plot_densities()
+```
+
+```{python}
+#| label: fig-sans
+#| fig-cap: "The same figure in the sans face (the slide default)"
+figures(face='sans')
+plot_densities()
+figures()
+```
+
 # Programs in DecL
 
 The same models are written in DecL, the language of `aggregate` and the aggregate Loss Lab (aLL).

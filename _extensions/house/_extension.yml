@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.4.0
+version: 1.5.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -45,6 +45,10 @@ contributes:
       geometry:
         - margin=2.5cm
       fig-pos: H
+      # Figures fill the text block's width at the golden-ish 1.6 aspect; the
+      # house style for matplotlib carries no size of its own.
+      fig-width: 6.3
+      fig-height: 3.9
 
       # The fonts, all from tectonic's bundle and none from the system, so a
       # document renders the same on any machine. Named by file, because a

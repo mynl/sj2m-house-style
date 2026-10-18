@@ -16,6 +16,29 @@ compound Poisson with a lognormal severity of mean 10 and CV 2.
 The CV column falls by $\sqrt{10}$ from row to row, and so does the skewness, as @tbl-book-moments
 shows.
 
+## A figure
+
+```{python}
+#| label: fig-book-densities
+#| fig-cap: "Standardized densities of three compound Poisson books against the normal"
+import matplotlib.pyplot as plt
+import numpy as np
+from aggregate import build
+from scipy.stats import norm
+from style import figures
+
+figures()
+fig, ax = plt.subplots()
+for lam in (10, 100, 1000):
+    a = build(f'agg L{lam} {lam} claims sev lognorm 10 cv 2 poisson')
+    z = (a.xs - a.est_m) / a.est_sd
+    ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
+zz = np.linspace(-3, 5, 401)
+ax.plot(zz, norm.pdf(zz), ls='--', c='k', lw=1, label='normal')
+ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$', ylabel='density')
+ax.legend();
+```
+
 ## A computed table
 
 The same three books, computed with `aggregate` and set by `GT` with the house style. The claim count

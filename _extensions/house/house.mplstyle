@@ -1,0 +1,84 @@
+# house.mplstyle -- the print style for figures in the house kit.
+#
+# Started on 2026-10-18 from aggregate's data/aggregate.mplstyle, which stays
+# the screen style for the library and aLL: the same palette, grid, line
+# weights and type sizes. Two things differ.
+#
+# The fonts. aggregate names Segoe UI first, which exists only on Windows, so a
+# figure rendered elsewhere silently changes face. Every face named here ships
+# inside matplotlib. The text face itself is chosen per target by
+# house.figures(): STIXGeneral with stix mathtext beside STIX Two in a document,
+# DejaVu Sans beside Fira Sans on a slide. The default below is the document's.
+# Neither has a semibold, so the title weight is bold where aggregate's is
+# semibold.
+#
+# The size. There is no figure.figsize: each format's fig-width and fig-height
+# set it, and Quarto hands them to matplotlib, so the style must not override
+# them.
+#
+# Colors are 6-digit hex without the leading '#', per matplotlib style files.
+
+# --- fonts ---
+font.size:           8.5
+font.family:         serif
+font.serif:          STIXGeneral
+font.sans-serif:     DejaVu Sans
+font.monospace:      DejaVu Sans Mono
+mathtext.fontset:    stix
+# Embed TrueType outlines rather than Type 3 bitmaps-as-glyphs, so text in a
+# figure stays sharp and searchable in the PDF.
+pdf.fonttype:        42
+
+# --- color cycle (site-harmonized: blue primary, then complements) ---
+axes.prop_cycle: cycler('color', ['0d6efd', 'dc3545', '198754', 'eaab00', '6f42c1', '0aa2c0', 'd63384', '6c757d'])
+
+# --- text / label colors ---
+text.color:          212529
+axes.labelcolor:     212529
+axes.titlecolor:     212529
+axes.titlesize:      medium
+# bold, not aggregate's semibold: neither STIXGeneral nor DejaVu Sans has a
+# semibold, and matplotlib prints a findfont warning into the cell for it.
+axes.titleweight:    bold
+axes.labelsize:      small
+
+# --- legend ---
+legend.fontsize:     x-small
+legend.facecolor:    white
+legend.edgecolor:    dee2e6
+legend.framealpha:   0.9
+legend.frameon:      True
+
+# --- axes / figure background ---
+axes.facecolor:      white
+figure.facecolor:    white
+axes.edgecolor:      adb5bd
+axes.linewidth:      0.8
+axes.axisbelow:      True
+axes.grid:           True
+grid.color:          dee2e6
+grid.linewidth:      0.6
+grid.alpha:          1.0
+
+# --- resolution and layout ---
+figure.dpi:          144
+figure.constrained_layout.use: True
+
+# --- savefig ---
+savefig.dpi:         300
+savefig.bbox:        tight
+savefig.pad_inches:  0.05
+savefig.facecolor:   white
+savefig.transparent: False
+
+# --- lines ---
+lines.linewidth:     1.4
+lines.markersize:    4
+
+# --- ticks ---
+xtick.direction:     out
+ytick.direction:     out
+xtick.labelsize:     small
+ytick.labelsize:     small
+xtick.color:         6c757d
+ytick.color:         6c757d

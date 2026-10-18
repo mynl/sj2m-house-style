@@ -10,9 +10,9 @@ imports ``house``, and adds only what is genuinely local.
 project that does not use the package does not need it installed.
 
 **Targets.** A document and a slide differ in two things the Python side
-controls: the width a table may take, and (from 1.5.0) the face figure text is
-set in. ``configure(target=...)`` picks one, once, in the project's setup; a
-document is the default.
+controls: the width a table may take, and the face figure text is set in.
+``configure(target=...)`` picks one, once, in the project's setup; a document
+is the default. ``figures()`` then applies the figure style for it.
 
 **Tables.** ``GT`` is ``greater_tables.GT`` with the house style. It publishes
 all three types, html, latex and plain text, and Quarto takes the right one for
@@ -33,12 +33,13 @@ output, and the preamble sets them in the code face at the code size.
 """
 import logging
 import re
+from pathlib import Path
 
 import pandas as pd
 from IPython.display import Markdown, display
 
-__all__ = ['GT', 'MIMES', 'TARGETS', 'configure', 'house_style', 'receipt',
-           'show']
+__all__ = ['FACES', 'GT', 'MIMES', 'TARGETS', 'configure', 'figures',
+           'house_style', 'receipt', 'show']
 
 # Every step down greater_tables' scale ladder is logged at WARNING, and Quarto
 # captures a kernel's stderr into the rendered cell, so a wide table would
@@ -51,9 +52,25 @@ MIMES = ('text/html', 'text/latex', 'text/plain')
 
 #: Per target settings. ``table_width_em`` is the text width in em of the
 #: body size: a document's 16.0cm block is 455pt, which at 11pt is 41.4em.
+#: ``figure_face`` is a key of ``FACES``; changing a target's face is this one
+#: line.
 TARGETS = {
-    'document': {'table_width_em': 41.4},
+    'document': {'table_width_em': 41.4, 'figure_face': 'serif'},
 }
+
+#: The faces figure text can be set in, all shipped inside matplotlib so a
+#: figure looks the same on any machine. ``serif`` matches STIX Two in a
+#: document: STIXGeneral is the STIX fonts' first release, and the stix
+#: mathtext set draws from it. ``sans`` sits under Fira Sans on a slide.
+FACES = {
+    'serif': {'font.family': 'serif', 'font.serif': ['STIXGeneral'],
+              'mathtext.fontset': 'stix'},
+    'sans': {'font.family': 'sans-serif', 'font.sans-serif': ['DejaVu Sans'],
+             'mathtext.fontset': 'dejavusans'},
+}
+
+#: The print style, beside this module in the installed extension.
+MPLSTYLE = Path(__file__).resolve().parent / 'house.mplstyle'
 
 _target = 'document'
 
@@ -76,6 +93,38 @@ def configure(target='document'):
     if target not in TARGETS:
         raise ValueError(f'target {target!r} is not one of {sorted(TARGETS)}')
     _target = target
+
+
+def figures(face=None):
+    """Apply the house figure style for the current target.
+
+    Call once in a project's setup, in place of ``aggregate.style.use()``. It
+    applies ``house.mplstyle`` and then the face the target names.
+
+    Parameters
+    ----------
+    face : str, optional
+        A key of ``FACES``, overriding the target's face. The gallery uses it
+        to show one figure in both faces; a project should not need it.
+
+    Raises
+    ------
+    ValueError
+        If the face is unknown.
+
+    Notes
+    -----
+    The style carries no ``figure.figsize``. Quarto sets the size from each
+    format's ``fig-width`` and ``fig-height`` when the kernel starts, and the
+    style leaves it alone.
+    """
+    import matplotlib as mpl
+    import matplotlib.pyplot as plt
+    face = face or TARGETS[_target]['figure_face']
+    if face not in FACES:
+        raise ValueError(f'face {face!r} is not one of {sorted(FACES)}')
+    plt.style.use(MPLSTYLE)
+    mpl.rcParams.update(FACES[face])
 
 
 def house_style():

@@ -570,3 +570,9 @@ Execution started 2026-10-18 on Steve's `/execute-plan`, which approves the plan
   - `TARGETS` holds only `document` (41.4em) until [beamer] measures the frame.
   - `\I` is not defined in the preamble, because the 7.0 `tabular` emitter provides it. A project that selects `tikz_engine='matrix'` would need it back.
   - A tectonic bundle warning, `lineno.sty:296: Invalid UTF-8 byte`, now appears in renders that load the table packages. It comes from the bundle's own file and is harmless.
+- **[figures]** Done, 1.5.0.
+  - `figures(face=None)` takes an optional face so that the gallery can draw one figure in both faces. A project should not need it. `FACES` and the target's `figure_face` are the one line each that [house-review] may change.
+  - **The title weight is bold, not aggregate's semibold.** Neither STIXGeneral nor DejaVu Sans has a semibold, and in the sans face matplotlib printed `findfont: Failed to find font weight semibold` into the cell, where it appeared on the page.
+  - `pdf.fonttype: 42` embeds TrueType outlines rather than Type 3, so figure text stays sharp and searchable.
+  - **For [house-review]: figure text is small at full text width.** aggregate's 8.5pt base was drawn for a 3.5 × 2.45 inch screen figure. At 6.3 × 3.9 it gives axis labels and ticks of about 7pt and a legend of about 5pt, against an 11pt body. The plan keeps aggregate's sizes, so they are unchanged. Raising `font.size` is one line if the gallery reads too small.
+  - `pdffonts` on the article now lists STIXGeneral (regular, bold, italic) and DejaVu Sans (regular, bold, oblique) from the two figures, which bears out the conflict with acceptance 2 noted above.

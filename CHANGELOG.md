@@ -3,6 +3,17 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.5.0] - 2026-10-18
+
+### Added
+
+- `house.mplstyle`, the print style for figures. It is aggregate's style with every face drawn from
+  inside matplotlib, so a figure looks the same on any machine, and with no size of its own.
+- `house.figures()` applies it in place of `aggregate.style.use()`. Documents get STIXGeneral with
+  stix math, to sit beside STIX Two; slides will get DejaVu Sans. Each target's face is one line in
+  `house.py`, pending the choice at review.
+- Documents set figures at 6.3 × 3.9 inches, the full text width.
+
 ## [1.4.0] - 2026-10-18
 
 ### Added

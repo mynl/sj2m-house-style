@@ -37,3 +37,19 @@ volumes = np.array([10., 100., 1000., 10000.])
 GT(pd.DataFrame({'mean': 10 * volumes, 'cv': np.sqrt(5 / volumes)},
                 index=pd.Index(volumes, name='claims')))
 ```
+
+The figure takes the house style, with its size set by the format.
+
+```{python}
+#| label: fig-note
+#| fig-cap: "The CV falls like the inverse square root of volume"
+import matplotlib.pyplot as plt
+from style import figures
+
+figures()
+fig, ax = plt.subplots()
+v = np.logspace(0, 5, 101)
+ax.loglog(v, np.sqrt(5 / v), label=r'$\sqrt{5/\lambda}$')
+ax.set(xlabel=r'expected claims $\lambda$', ylabel='CV')
+ax.legend();
+```
