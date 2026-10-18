@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.6.0
+version: 1.7.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -88,5 +88,75 @@ contributes:
       pdf-engine-opts:
         - --print
         - -Zcontinue-on-errors
+
+      # The canvas, from aggregate\presentations. Beamer sets \paperwidth and
+      # \paperheight from `aspectratio` and every theme dimension follows; no
+      # \geometry anywhere, and no documentclass, papersize or geometry key
+      # here, each of which breaks the canvas in its own way. 2817 is 28:17,
+      # the old 14 x 8.5in legal landscape page. `t` top-aligns frame content.
+      classoption:
+        - t
+        - aspectratio=2817
+      # Beamer declares only 8/9/10/11/12/14/17/20pt and silently ignores the
+      # rest.
+      fontsize: 11pt
+      slide-level: 2
+      number-sections: false
+      toc: false
+
+      # The look: metropolis inner and outer themes, the orchid colors, bold
+      # structure, and the house red set in house-beamer.tex.
+      innertheme: metropolis
+      outertheme: metropolis
+      colortheme: orchid
+      fonttheme: structurebold
+
+      # Fira Sans is the face the metropolis theme was drawn for, and Fira
+      # Math matches it. Beamer sets text in the sans family, so the sans font
+      # is the one that shows; the main font is set too, so nothing falls back
+      # to Latin Modern. All from tectonic's bundle, named by file.
+      mainfont: FiraSans-Regular.otf
+      mainfontoptions:
+        - BoldFont=FiraSans-Bold.otf
+        - ItalicFont=FiraSans-Italic.otf
+        - BoldItalicFont=FiraSans-BoldItalic.otf
+      sansfont: FiraSans-Regular.otf
+      sansfontoptions:
+        - BoldFont=FiraSans-Bold.otf
+        - ItalicFont=FiraSans-Italic.otf
+        - BoldItalicFont=FiraSans-BoldItalic.otf
+      mathfont: FiraMath-Regular.otf
+      monofont: DejaVuSansMono.ttf
+      monofontoptions:
+        - Scale=MatchLowercase
+        - BoldFont=DejaVuSansMono-Bold.ttf
+        - ItalicFont=DejaVuSansMono-Oblique.ttf
+        - BoldItalicFont=DejaVuSansMono-BoldOblique.ttf
+
+      # Two link colors, defined in house-beamer.tex: the section dividers are
+      # links and must stay red (smcolor), while what a reader recognizes as a
+      # link, a URL or a citation, takes the contrasting slate blue (agglink).
+      colorlinks: true
+      linkcolor: agglink
+      urlcolor: agglink
+      citecolor: agglink
+      filecolor: smcolor
+      # The bibliography reads as end matter, not a wall of colored links; its
+      # size is set in house-beamer.tex.
+      link-bibliography: false
+      link-citations: true
+      # Pandoc sizes a pipe table from the width of its source lines, and over
+      # this many characters stretches it across the slide with p{} columns.
+      # The default of 72 is crossed by an ordinary six-column table.
+      columns: 120
+
+      # The frame's text block, measured on this canvas at 381.6pt (5.3in)
+      # wide; house.py holds the same measure as the slide table budget. A
+      # 2.9in figure overfilled the frame under its title by 31pt, so the
+      # height is what fits there.
+      fig-width: 5.3
+      fig-height: 2.4
+
       include-in-header:
         - house-common.tex
+        - house-beamer.tex

@@ -51,11 +51,13 @@ logging.getLogger('greater_tables').setLevel(logging.ERROR)
 MIMES = ('text/html', 'text/latex', 'text/plain')
 
 #: Per target settings. ``table_width_em`` is the text width in em of the
-#: body size: a document's 16.0cm block is 455pt, which at 11pt is 41.4em.
-#: ``figure_face`` is a key of ``FACES``; changing a target's face is this one
-#: line.
+#: body size: a document's 16.0cm block is 455pt, which at 11pt is 41.4em; a
+#: slide's frame, measured on the 28:17 canvas, is 381.6pt, which at 11pt is
+#: 34.7em. ``figure_face`` is a key of ``FACES``; changing a target's face is
+#: this one line.
 TARGETS = {
     'document': {'table_width_em': 41.4, 'figure_face': 'serif'},
+    'slide': {'table_width_em': 34.7, 'figure_face': 'sans'},
 }
 
 #: The faces figure text can be set in, all shipped inside matplotlib so a
@@ -82,7 +84,7 @@ def configure(target='document'):
     ----------
     target : str
         A key of ``TARGETS``: ``'document'`` for an article, report or book,
-        the default.
+        the default, or ``'slide'`` for a beamer deck.
 
     Raises
     ------

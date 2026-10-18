@@ -32,6 +32,11 @@ below is a default, and a project or document can override any of them.
   format, 6.3 × 3.9 inches in documents.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
+- **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
+  red. Text is Fira Sans and Fira Math, and code is set at the small `\codesize`. The deck macros
+  (full-bleed images, red callouts, QR cards) come with it. A deck's setup calls
+  `configure(target='slide')`, which sets the table budget to the frame width and figures to the
+  sans face.
 
 ## Python
 

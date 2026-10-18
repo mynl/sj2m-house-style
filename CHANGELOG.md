@@ -3,6 +3,21 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.7.0] - 2026-10-18
+
+### Added
+
+- `house-beamer`, the slide format, with the look of `aggregate\presentations`: the 28:17 canvas,
+  metropolis themes, orchid colors and the house red. Text is set in Fira Sans and Fira Math, and
+  code in DecL colors at the small `\codesize`. It also brings the full-bleed image, red callout
+  and QR card macros.
+- `house-beamer.tex`, built from `presentations\agg-beamer.tex` without the parts
+  `house-common.tex` now carries for every format.
+- `configure(target='slide')`: tables get the measured frame width (381.6pt, 34.7em) as their
+  budget, and figures the sans face. Slide figures are 5.3 × 2.4 inches.
+- The gallery deck has a title, sections, code, a DecL program, a GT table, the figure in both
+  faces, and a reference.
+
 ## [1.6.0] - 2026-10-18
 
 ### Added

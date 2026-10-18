@@ -5,6 +5,22 @@ author: "Stephen J. Mildenhall"
 date: 2026-10-18
 ---
 
+```{python}
+#| label: setup
+#| echo: false
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from aggregate import build
+from scipy.stats import norm
+from style import GT, configure, figures, show
+
+configure(target='slide')
+figures()
+books = {lam: build(f'agg L{lam} {lam} claims sev lognorm 10 cv 2 poisson')
+         for lam in (10, 100, 1000)}
+```
+
 # The compound Poisson
 
 ## A random sum
@@ -16,7 +32,8 @@ $$
 
 - $N$ is Poisson with mean $\lambda$.
 - The $X_i$ are independent with a common distribution, independent of $N$.
-- The characteristic function is $\phi_A(t) = \exp\bigl(\lambda(\phi_X(t) - 1)\bigr)$.
+- The characteristic function is $\phi_A(t) = \exp\bigl(\lambda(\phi_X(t) - 1)\bigr)$, and
+  $\mathsf{P}A = \lambda \mathsf{P}X$ [@Klugman2019].
 
 ## Moments fall with volume
 
@@ -28,4 +45,87 @@ $$
 
 Lognormal severity, mean 10 and CV 2.
 
+## Computing the moments
+
+```{python}
+#| label: code-moments
+#| echo: true
+def compound_poisson_moments(lam, mean, cv):
+    """Mean, CV and skewness of a compound Poisson with lognormal severity."""
+    ex2 = mean**2 * (1 + cv**2)        # second moment of the severity
+    ex3 = mean**3 * (1 + cv**2)**3     # third moment, lognormal only
+    return lam * mean, np.sqrt(ex2 / lam) / mean, ex3 / ex2**1.5 / np.sqrt(lam)
+
+for lam in (10, 100, 1000):
+    m, cv, sk = compound_poisson_moments(lam, 10, 2)
+    print(f'{lam:>5d} {m:>8,.0f} {cv:.4f} {sk:.4f}')
+```
+
+## The book in DecL
+
+```decl
+# a property book, net of a per-occurrence cover
+agg Property 100 claims
+    sev lognorm 10 cv 2
+    occurrence net of 50 xs 10
+    mixed gamma 0.3
+    note{A property book, net of a per-occurrence cover.}
+
+distortion Price wang 0.25
+```
+
+```{python}
+#| label: decl-show
+#| echo: false
+show(books[10], label='From Python, canonical form')
+```
+
 # Exhibits
+
+## Computed against the closed forms
+
+```{python}
+#| label: deck-table
+#| echo: false
+rows = {}
+for lam, a in books.items():
+    v = a.validation_df.loc['Agg']
+    rows[float(lam)] = {'mean': v['EX'], 'cv': v['CV'], 'cv err': v['Err CV'],
+                        'skew': v['Sk'], 'est skew': v['Est Sk']}
+GT(pd.DataFrame(rows).T.rename_axis('claims'))
+```
+
+## Standardized densities, sans face (the slide default)
+
+```{python}
+#| label: deck-fig-sans
+#| echo: false
+def plot_densities():
+    """Standardized densities of the three books against the standard normal."""
+    fig, ax = plt.subplots()
+    for lam, a in books.items():
+        z = (a.xs - a.est_m) / a.est_sd
+        ax.plot(z, a.agg_density / a.bs * a.est_sd, label=f'$\\lambda = {lam}$')
+    zz = np.linspace(-3, 5, 401)
+    ax.plot(zz, norm.pdf(zz), ls='--', c='k', lw=1, label='normal')
+    ax.set(xlim=[-3, 5], xlabel=r'standardized loss $(A - \mathsf{P}A)/\sigma_A$',
+           ylabel='density')
+    ax.legend()
+
+plot_densities()
+```
+
+## The same figure, serif face (the document default)
+
+```{python}
+#| label: deck-fig-serif
+#| echo: false
+figures(face='serif')
+plot_densities()
+figures()
+```
+
+## References
+
+::: {#refs}
+:::
