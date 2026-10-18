@@ -6,6 +6,18 @@
 % printed output.
 %==============================================================================
 
+%---------------------------------------------------------------------- tables
+% greater_tables 7 draws a table with its `tabular` emitter: one real tabular
+% inside a single tikz node, taking its horizontal rules from booktabs and
+% drawing only the verticals in tikz. Pandoc's template loads booktabs and
+% array only when the document happens to contain a markdown table, which is
+% not a thing to depend on. The emitter defines its own \I strut with
+% \providecommand, so the preamble no longer needs to.
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+
 %------------------------------------------------------------------------ code
 % \codesize is the one dial for code and printed output. Documents set code at
 % \footnotesize; house-beamer.tex redefines the dial for the slide canvas.

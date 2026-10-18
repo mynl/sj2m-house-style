@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.3.0
+version: 1.4.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
@@ -21,6 +21,10 @@ contributes:
       # tools\gen_decl_xml.py so that DecL is classed exactly as aLL classes it.
       syntax-definitions:
         - decl.xml
+      # Bold headers on markdown pipe tables in PDF and on slides. The filter
+      # does nothing in HTML, where the theme already bolds <th>.
+      filters:
+        - bold-table-headers.lua
 
     pdf:
       pdf-engine: tectonic

@@ -21,3 +21,19 @@ distribution, the total $A = X_1 + \cdots + X_N$ has mean $\lambda \mathsf{P}X$ 
 $\lambda \mathsf{P}X^2$. Its coefficient of variation falls like $\lambda^{-1/2}$, so a large book is
 relatively less volatile than a small one, until parameter risk, which no volume diversifies, takes
 over.
+
+A standalone note renders its two formats through one daemon kernel, which once handed the second
+pass the first pass's tables. The house `GT` publishes HTML, LaTeX and plain text together, so the
+table below is a typeset table in the PDF and an HTML table on the page whichever pass ran first.
+
+```{python}
+#| label: tbl-note
+#| tbl-cap: "The CV of a compound Poisson with lognormal severity, mean 10 and CV 2"
+import numpy as np
+import pandas as pd
+from style import GT
+
+volumes = np.array([10., 100., 1000., 10000.])
+GT(pd.DataFrame({'mean': 10 * volumes, 'cv': np.sqrt(5 / volumes)},
+                index=pd.Index(volumes, name='claims')))
+```

@@ -3,6 +3,21 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.4.0] - 2026-10-18
+
+### Added
+
+- `house.GT`: `greater_tables.GT` with the house style. It publishes HTML, LaTeX and plain text
+  together, and Quarto takes LaTeX for a PDF and HTML for the web. No document pins or detects its
+  target, so a jupyter daemon's stale `QUARTO_FIG_FORMAT` no longer matters.
+- The mechanical rules of `gt-house-style.md` are implemented once: the width budget is the text
+  width (41.4em in documents) with `tikz_scale` 0.9 as a ceiling, integer-valued floats print as
+  integers, and `err` and `resid` columns print in scientific notation.
+- `house.configure(target=...)` chooses the target, and `house.receipt` formats a mixed-type
+  receipt.
+- Markdown pipe tables get bold headers in PDF and on slides (`bold-table-headers.lua`, from
+  `presentations`). The preamble loads what the `tabular` emitter needs.
+
 ## [1.3.0] - 2026-10-18
 
 ### Added

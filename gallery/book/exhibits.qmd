@@ -15,3 +15,46 @@ compound Poisson with a lognormal severity of mean 10 and CV 2.
 
 The CV column falls by $\sqrt{10}$ from row to row, and so does the skewness, as @tbl-book-moments
 shows.
+
+## A computed table
+
+The same three books, computed with `aggregate` and set by `GT` with the house style. The claim count
+is held as a float and prints as an integer, and the two error columns print in scientific notation,
+both by the house rules rather than by anything written at the call.
+
+```{python}
+#| label: tbl-book-computed
+#| tbl-cap: "Computed moments of three compound Poisson books against the closed forms"
+import numpy as np
+import pandas as pd
+from aggregate import build, qd
+from style import GT, receipt
+
+rows = {}
+for lam in (10., 100., 1000.):
+    a = build(f'agg L{lam:.0f} {lam:.0f} claims sev lognorm 10 cv 2 poisson')
+    v = a.validation_df.loc['Agg']
+    rows[lam] = {'mean': v['EX'], 'mean err': v['Err EX'], 'cv': v['CV'],
+                 'cv err': v['Err CV'], 'skew': v['Sk'], 'est skew': v['Est Sk'],
+                 'bs': a.bs, 'log2': float(a.log2)}
+computed = pd.DataFrame(rows).T.rename_axis('claims')
+GT(computed)
+```
+
+The same frame printed by `qd` stays as text, set in the code face at the code size.
+
+```{python}
+#| label: book-qd
+qd(computed)
+```
+
+A receipt holds strings, integers and floats in one column. `receipt` formats each float to six
+significant figures, which a column of `object` dtype otherwise defeats.
+
+```{python}
+#| label: tbl-book-receipt
+#| tbl-cap: "A receipt: one column of mixed types"
+grid = pd.Series({'claims': 10, 'bs': 0.25, 'log2': 16,
+                  'Pr(A = 0)': float(np.exp(-10)), 'method': 'fft'}, dtype=object)
+GT(receipt(grid, 'quantity'))
+```

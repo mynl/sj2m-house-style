@@ -8,10 +8,197 @@ imports ``house``, and adds only what is genuinely local.
 
 ``aggregate`` is imported lazily, inside the functions that need it, so a
 project that does not use the package does not need it installed.
+
+**Targets.** A document and a slide differ in two things the Python side
+controls: the width a table may take, and (from 1.5.0) the face figure text is
+set in. ``configure(target=...)`` picks one, once, in the project's setup; a
+document is the default.
+
+**Tables.** ``GT`` is ``greater_tables.GT`` with the house style. It publishes
+all three types, html, latex and plain text, and Quarto takes the right one for
+each format: LaTeX in a PDF, HTML on the web. No document pins or detects its
+target, so the stale ``QUARTO_FIG_FORMAT`` that a jupyter daemon carries from
+one format's pass to the next no longer matters. The mechanical house rules
+from ``gt-house-style.md`` are implemented here once:
+
+1. publish html, latex and plain text, and let Quarto choose;
+2. the width budget is the text width of the target, with ``tikz_scale`` 0.9
+   as a ceiling;
+3. integer-valued floats print as integers;
+4. a column whose name contains ``err`` or ``resid`` prints in scientific
+   notation.
+
+Frames that ``aggregate.qd`` prints as text are not touched: they are printed
+output, and the preamble sets them in the code face at the code size.
 """
+import logging
+import re
+
+import pandas as pd
 from IPython.display import Markdown, display
 
-__all__ = ['show']
+__all__ = ['GT', 'MIMES', 'TARGETS', 'configure', 'house_style', 'receipt',
+           'show']
+
+# Every step down greater_tables' scale ladder is logged at WARNING, and Quarto
+# captures a kernel's stderr into the rendered cell, so a wide table would
+# carry a "tikz_scale drops to 0.75" banner. Stepping down is the design
+# working, not a fault. Raise the level to see them when tuning a budget.
+logging.getLogger('greater_tables').setLevel(logging.ERROR)
+
+#: What every table publishes. Quarto keeps the one its format wants.
+MIMES = ('text/html', 'text/latex', 'text/plain')
+
+#: Per target settings. ``table_width_em`` is the text width in em of the
+#: body size: a document's 16.0cm block is 455pt, which at 11pt is 41.4em.
+TARGETS = {
+    'document': {'table_width_em': 41.4},
+}
+
+_target = 'document'
+
+
+def configure(target='document'):
+    """Choose the target every later table (and figure) is set for.
+
+    Parameters
+    ----------
+    target : str
+        A key of ``TARGETS``: ``'document'`` for an article, report or book,
+        the default.
+
+    Raises
+    ------
+    ValueError
+        If the target is unknown.
+    """
+    global _target
+    if target not in TARGETS:
+        raise ValueError(f'target {target!r} is not one of {sorted(TARGETS)}')
+    _target = target
+
+
+def house_style():
+    """The table style for the current target: its width budget, and a scale ceiling.
+
+    Returns
+    -------
+    greater_tables.HouseStyle
+
+    Notes
+    -----
+    ``tikz_scale`` is a ceiling rather than a size. greater_tables takes the
+    smaller of it and its own step, and steps further down when columns cannot
+    be narrowed enough to fit, so 0.9 means at most nine tenths, and less if
+    the table needs it. The budget is the full text width: set short of it,
+    the shrink pass narrows columns and wraps cells, which is the wrong
+    failure.
+    """
+    from greater_tables import HouseStyle
+    return HouseStyle(max_table_width_em=TARGETS[_target]['table_width_em'],
+                      tikz_scale=0.9)
+
+
+#: Column names that mark an error or residual (rule 4).
+_ERROR_COLUMN = re.compile(r'err|resid', re.IGNORECASE)
+
+
+def _integer_floats(df):
+    """A copy with every integer-valued float column and index level as int.
+
+    A grid point, a bucket size or a layer count that pandas happens to hold
+    as float otherwise prints as ``1.000``. Only levels with no missing values
+    convert, so a dash for a missing value survives.
+    """
+    def whole(s):
+        return (pd.api.types.is_float_dtype(s) and s.notna().all()
+                and len(s) and (s == s.round()).all())
+
+    df = df.copy()
+    for c in df.columns:
+        if whole(df[c]):
+            df[c] = df[c].astype('int64')
+    if isinstance(df.index, pd.MultiIndex):
+        df.index = df.index.set_levels(
+            [lv.astype('int64') if whole(lv.to_series()) else lv
+             for lv in df.index.levels])
+    elif whole(df.index.to_series()):
+        df.index = df.index.astype('int64')
+    return df
+
+
+def GT(data=None, *args, **kwargs):
+    """``greater_tables.GT`` carrying the house style.
+
+    The defaults implement the mechanical house rules listed in the module
+    docstring. ``TableSpec`` options (formatters, alignment, ``ratio_cols``
+    and the rest) pass straight through, and an explicit entry beats a
+    default. An explicit ``style=`` or ``mimes=`` wins, for the rare table
+    that needs its own.
+
+    Parameters
+    ----------
+    data : DataFrame or other
+        The table. A DataFrame gets rules 3 and 4; anything else passes
+        through untouched.
+    *args, **kwargs
+        Passed to ``greater_tables.GT``.
+
+    Returns
+    -------
+    greater_tables.GT
+
+    Notes
+    -----
+    The engineering fallback greater_tables uses for other floats is left
+    alone. Switching it to exponents turns ``15.035M`` into ``15.035e+06`` and
+    ``1.5`` into ``1.500e+00``, which is worse.
+    """
+    from greater_tables import GT as _GT
+    kwargs.setdefault('style', house_style())
+    kwargs.setdefault('mimes', MIMES)
+    if isinstance(data, pd.DataFrame):
+        data = _integer_floats(data)
+        errors = {c: '{x:.2e}' for c in data.columns
+                  if pd.api.types.is_float_dtype(data[c])
+                  and _ERROR_COLUMN.search(str(c))}
+        kwargs['formatters'] = {**errors, **(kwargs.get('formatters') or {})}
+    return _GT(data, *args, **kwargs)
+
+
+def receipt(obj, index_name, sig=6):
+    """A mixed-type receipt, formatted for display.
+
+    Several of the library's audit records are one labelled column holding
+    strings, integers and floats together, such as ``RuinResult.ruin_df`` and
+    ``AggregateNTT.ntt_audit``. Pandas gives such a column ``object`` dtype,
+    which defeats every numeric formatter greater_tables would otherwise
+    apply, so a probability arrives on the page as ``0.009997890257070097``.
+    Here the floats are rendered to ``sig`` significant figures and everything
+    else is left as it stands. The index of these frames is also unnamed,
+    which prints as ``level_0``, so it takes a name.
+
+    Parameters
+    ----------
+    obj : Series or DataFrame
+        The receipt. A Series becomes a one-column frame named ``value``.
+    index_name : str
+        Heading for the column of labels.
+    sig : int, default 6
+        Significant figures for the floats.
+
+    Returns
+    -------
+    DataFrame
+        A display copy. The original is untouched.
+    """
+    df = obj.to_frame('value') if hasattr(obj, 'to_frame') else obj.copy()
+    df = df.copy().rename_axis(index_name)
+    for c in df.columns:
+        if df[c].dtype == object:
+            df[c] = df[c].map(
+                lambda v: f'{v:,.{sig}g}' if isinstance(v, float) else v)
+    return df
 
 
 def show(program, label=None):

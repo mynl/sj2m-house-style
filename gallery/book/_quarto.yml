@@ -22,6 +22,12 @@ toc: true
 toc-depth: 2
 documentclass: scrreprt
 
+# One kernel serves both formats' passes, as in the books. This is the case
+# that once handed the PDF pass html tables; the house GT publishes all three
+# types, so Quarto takes the right one whatever the kernel thinks it is doing.
+execute:
+  daemon: 300
+
 format:
   house-pdf: default
   house-html:

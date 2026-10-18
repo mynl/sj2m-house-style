@@ -81,6 +81,27 @@ for lam in (10, 100, 1000):
     print(f'{lam:>5d} {m:>8,.0f} {cv:.4f} {sk:.4f}')
 ```
 
+The computed distributions agree with the closed forms to the precision of the grid, as
+@tbl-computed shows. The table is set by the house `GT`, which publishes LaTeX for the PDF and HTML
+for the web and lets Quarto choose.
+
+```{python}
+#| label: tbl-computed
+#| tbl-cap: "Computed moments against the closed forms"
+import pandas as pd
+from aggregate import build
+from style import GT
+
+rows = {}
+for lam in (10., 100., 1000.):
+    a = build(f'agg L{lam:.0f} {lam:.0f} claims sev lognorm 10 cv 2 poisson')
+    v = a.validation_df.loc['Agg']
+    rows[lam] = {'mean': v['EX'], 'mean err': v['Err EX'], 'cv': v['CV'],
+                 'cv err': v['Err CV'], 'skew': v['Sk'], 'est skew': v['Est Sk'],
+                 'bs': a.bs, 'log2': float(a.log2)}
+GT(pd.DataFrame(rows).T.rename_axis('claims'))
+```
+
 A line of output with no spaces in it cannot break at a word, so it breaks anywhere rather than run
 off the page.
 

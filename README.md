@@ -22,6 +22,11 @@ below is a default, and a project or document can override any of them.
 - **DecL.** A ```` ```decl ```` fence is colored as the aggregate Loss Lab colors it, by `decl.xml`.
   From Python, `show(program)` displays a program string, or a built object's canonical program, as
   the same fence.
+- **Tables.** `GT` is `greater_tables.GT` with the house style. It publishes HTML, LaTeX and plain
+  text, and Quarto takes the right one for each format. The width budget is the text width, set by
+  `configure(target=...)`. Integer-valued floats print as integers, and error columns print in
+  scientific notation. `receipt` formats a mixed-type audit record. Frames that `qd` prints stay as
+  text. Pipe tables get bold headers in PDF.
 
 ## Python
 
