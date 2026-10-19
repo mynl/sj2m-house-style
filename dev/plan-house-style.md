@@ -1,8 +1,9 @@
 # Plan: one house style for every Quarto document
 
 Status: approved and executing (2026-10-18). Stopped at [house-review] until Steve's "go" on
-2026-10-19; [rules] and the migrations then ran, except the decks, PMIR's execution and three
-notes, which wait on Steve (execution log, "Execution resumed"). Originally: final 2026-10-15,
+2026-10-19; [rules] and the migrations then ran, the education decks at 16:9, except
+`presentations`, PMIR's execution and three notes, which wait on Steve (execution log, "Execution
+resumed"). Originally: final 2026-10-15,
 awaiting approval. Revised the same day with Steve's rulings
 on the notes directories, relayed from the archivum session (rulings 14 to 16), which approval of
 this plan confirms. Revised 2026-10-18 with rulings 17 to 19: a review pause after the kit, and two
@@ -788,3 +789,11 @@ Steve, once aggregate 1.6.0 was on PyPI: "go!!". That approves the two kit plans
     - `ruin` shows every figure twice, since its cells end in the bare figure;
     - several figures set `figsize` at 7.2 to 9in with 6pt legends, so their type prints below the house sizes.
   - **To remove by hand:** `aggregate\notes\prefob.tex` (now unreferenced by every migrated note), `cao-wang\tmp\`, and the stale `picks\picks-mix-exp.pdf`.
+- **Steve's rulings, 2026-10-19, on the report above.** The education decks keep 16:9 ("ed 16:9"). `presentations` waits: its uncommitted CAE deck work in `_quarto.yml` and `agg-beamer.tex` is his, and he renders the CAE deck himself as the test of the house deck. The education figure styling is declined ("No - that's old"), so the [migrate-education] divergence on figures is the end state. PMIR waits for Steve; penn-tables and sparre-andersen wait on him as reported.
+- **[migrate-decks] education\_slides** Done, `a9b4282`, unversioned, at kit 1.15.0. `presentations` is not done; see the rulings above.
+  - The ten module decks name `house-beamer`. `theme`, `fontsize`, `classoption: t`, `navigation`, `pdf-engine`, `monofont: Consolas` and `include-in-header: beamer-style.tex` go, and `beamer-style.tex` is deleted. The house carries what it set: the same red, A81313, on `structure`; a muted frame number alone in the footline; no navigation symbols. What differs is the house look: round metropolis bullets where it drew small squares, the frame number as `2 / 5` and none on the title page, STIX Two in place of Latin Modern Sans, and DecL listings at the house's 6pt.
+  - **The canvas override needs no kit change.** The kit sets its canvas in the `classoption` list, `[t, aspectratio=2817]`. Pandoc's scalar `aspectratio: 169` does not win: pandoc writes it ahead of the class options and beamer takes the last, so the page stayed 28:17, 448 × 272pt. A project `classoption: [aspectratio=169]` does win and keeps `t`: the class options come out as `t, aspectratio=169`, checked in the LaTeX from front matter and from a project `_quarto.yml`. `_quarto.yml` says so.
+  - `_quarto-notes.yml` puts `\setbeameroption{show notes}` in `include-in-header`, inside `house-beamer`, where it adds to the kit's preamble files.
+  - Acceptance. The plain render (twice, since the notes profile removes the plain PDFs) and the notes render exit 0, with no `Missing character`. Every deck is 5 pp at 160 × 90mm, as before, and each notes copy 9 pp, as before, with every note on its own page. Fonts: STIX Two Text and Math, Lato Semibold, DejaVu Sans Mono, and DejaVu Sans inside the figures, which keep matplotlib's style. `combine-package.py` rebuilt both package PDFs, 62 and 102 pp. Every slide was looked at on two contact sheets.
+  - **Five slides overrun the frame, all on text, none on a figure.** The 16:9 page is 16pt shorter than the house 28:17 one, and the house deck sets text with more leading and more space between items than beamer's default theme did. Overfull by 10.6pt: m03's experiment and answers slides, m04's answers. m06's experiment slide by 8.8pt, m08's by 1.0pt. On the m03 and m06 experiment slides the last line of the left text column reaches the page's bottom edge; on the answers slides the last line sits level with the frame number. The text column overruns beside the figure, so no figure height would help, and nothing in the decks was changed. Steve's choice: widen those text columns from 42 and 44%, put `{.shrink}` on the five frames, or trim.
+  - Also seen: every title frame reports a 32pt overfull `\vbox`, from the kit's title page; the gallery deck shows the same box. `926ce97` committed `_slides\_extensions\house\__pycache__\house.cpython-314.pyc`, since that `.gitignore` lacks `__pycache__`; untracking it is tidying, left for Steve.
