@@ -32,7 +32,12 @@ if (-not (Test-Path $python)) {
 $env:QUARTO_PYTHON = $python
 
 $projects = Get-ChildItem (Join-Path $root 'gallery') -Directory
-if ($Only) { $projects = $projects | Where-Object Name -in $Only }
+# Under `pwsh -File`, `-Only article,deck` arrives as one string, not a list.
+if ($Only) {
+    $Only = $Only -split ','
+    $projects = $projects | Where-Object Name -in $Only
+    if (-not $projects) { Write-Error "No gallery project named $($Only -join ', ')." }
+}
 
 $failed = @()
 foreach ($project in $projects) {
