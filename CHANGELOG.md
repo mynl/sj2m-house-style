@@ -3,6 +3,15 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.15.0] - 2026-10-19
+
+### Fixed
+
+- A float column holding `inf`, or a value beyond the int64 range, printed as
+  -9,223,372,036,854,775,808 in `GT`, because the integer rule took it for a
+  whole number. Such a column now keeps its float format, and `inf` prints as
+  `inf`.
+
 ## [1.14.0] - 2026-10-19
 
 ### Added

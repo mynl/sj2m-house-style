@@ -272,11 +272,14 @@ def _integer_floats(df):
 
     A grid point, a bucket size or a layer count that pandas happens to hold
     as float otherwise prints as ``1.000``. Only levels with no missing values
-    convert, so a dash for a missing value survives.
+    convert, so a dash for a missing value survives. Only magnitudes below
+    2**53, where a float holds every integer exactly, convert: ``inf`` equals
+    its own rounding, and it and any float past the int64 range would
+    otherwise print as -9,223,372,036,854,775,808.
     """
     def whole(s):
-        return (pd.api.types.is_float_dtype(s) and s.notna().all()
-                and len(s) and (s == s.round()).all())
+        return (pd.api.types.is_float_dtype(s) and len(s)
+                and (s.abs() < 2**53).all() and (s == s.round()).all())
 
     df = df.copy()
     for c in df.columns:
