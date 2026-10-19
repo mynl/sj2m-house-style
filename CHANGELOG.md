@@ -3,6 +3,24 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.13.0] - 2026-10-19
+
+### Changed
+
+- DecL is colored from aggregate's own word list (`aggregate.decl_words`, 1.6.0), the list aLL and
+  aSP read, so a program colors the same everywhere. It was the union of two hand lists that
+  disagreed.
+- 25 words that are neither DecL words nor distortion names are no longer colored, such as
+  `mean`, `shape`, `in` and `blend`. aLL drops them too.
+- Every registered distortion is colored as one: `ccoc`, `dual`, `lep`, `ly`, `cll`, `clin` and
+  `wtdtvar` join `wang`, `ph`, `tvar` and `bitvar`. `beta` stays a keyword.
+- `hints`, `tags`, `gibrat`, `sichel.gamma` and `sichel.ig` are now keywords; `gilbrat` and
+  `trapz`, which scipy dropped, are not.
+
+### Added
+
+- `tools\check_decl_xml.py` reports any word where `decl.xml` and the installed aggregate disagree.
+
 ## [1.12.0] - 2026-10-19
 
 ### Changed

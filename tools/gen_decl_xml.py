@@ -2,11 +2,13 @@
 
 Usage::
 
-    uv run python tools/gen_decl_xml.py <path to aLL's decl-keywords.json>
+    uv run python tools/gen_decl_xml.py
 
-The aggregate Loss Lab's keyword pool lives in the aggregate-api repository at
-``web/src/decl-keywords.json``; on DOOB that is under ``V:\\dev\\aggregate-api``.
-Pass its path; nothing here assumes where it is.
+The words come from the installed ``aggregate`` (1.6.0 or later), through
+``aggregate.decl_words.decl_words()``, the one list the aggregate Loss Lab
+(aLL) and aSP read as well. When aggregate gains a DecL word, upgrade it in
+this repository's environment (``uv lock --upgrade-package aggregate``),
+regenerate, and bump the kit.
 
 Adapted on 2026-10-18 from the blog's ``KOG-blog/dev/gen_decl_xml.py``, which is
 left alone and keeps its own copy. The blog colors DecL in its own scheme. The
@@ -15,15 +17,14 @@ program looks the same in a paper, a book, a deck, a web page and aLL.
 
 Notes
 -----
-**Which words are colored, and how (ruling 20).** The words come from two
-places that do not agree. ``aggregate.decl_pygments.AggLexer`` mirrors the
-grammar and knows about 230 reserved words and distribution names. aLL's
-hand-curated pool has about 100, including some that AggLexer lacks (``mean``,
-``shape``, ``share``, ``in``) and the distortion names, which AggLexer does not
-know at all. Keywords are the union of the two, less the distortions; atoms
-are aLL's ``distortions`` group. So every word aLL colors is colored the same
-way here. Grammar words aLL's pool misses are also colored here, where aLL
-shows them plain, until aLL's pool catches up.
+**Which words are colored, and how.** ``decl_words()`` gives the words by
+group: the grammar's reserved words, frequencies, declarations, clauses and
+constants, the severities, the mixing distributions, and the distortions.
+Distortion names are atoms; every other group is keywords. A word in both,
+which in aggregate 1.6.0 is only ``beta`` (a mixing distribution and a
+distortion), is a keyword, by the library's rule. aLL classes the same list
+the same way. Until kit 1.13.0 the words were the union of aggregate's
+``AggLexer`` and aLL's hand-kept pool (ruling 20); both are retired.
 
 **Everything else follows aLL's tokenizer**, ``web/src/decl-mode.js``. A ``#``
 comment runs to the end of the line. Any ``{...}`` is a string and may span
@@ -31,73 +32,72 @@ lines, so ``note{...}`` is the keyword ``note`` followed by a string. Single
 and double quotes delimit strings. A number is an optional minus, digits, an
 optional decimal part and an optional exponent. ``()[]`` are brackets.
 Identifiers are taken whole, ``[A-Za-z][A-Za-z0-9._:~-]*``, so ``agg.A`` and
-``loss-ratio`` are plain names and not a keyword followed by something.
-Keyword lookup ignores case. Operators are plain text. aLL lowercases a word
-before looking it up but lists ``biTVaR`` in mixed case, so aLL itself never
-colors that one word; here it is an atom.
+``loss-ratio`` are plain names and not a keyword followed by something, while
+a dotted mixing name such as ``sichel.gamma`` is one keyword. Keyword lookup
+ignores case. Operators are plain text.
 
 **Styles.** The kit's ``house.theme`` gives each default style its aLL color:
 ``dsKeyword`` for keywords, ``dsFunction`` for atoms, ``dsDecVal``,
 ``dsString`` and ``dsComment``, and ``dsOperator`` for brackets, which is the
 ``#555555`` aLL gives a bracket.
 """
-import json
 import sys
 from pathlib import Path
 
-from aggregate.decl_pygments import AggLexer
+from aggregate.decl_words import decl_words
 
 OUT = Path(__file__).resolve().parent.parent / '_extensions' / 'house' / 'decl.xml'
 
 
-def agglexer_words():
-    """Every reserved word and distribution name AggLexer matches, in any state."""
-    found = set()
-    for rules in AggLexer.tokens.values():
-        for rule in rules:
-            if isinstance(rule, tuple) and hasattr(rule[0], 'words'):
-                found.update(rule[0].words)
-    # `mixed` is matched by its own regex in the root state, ahead of the
-    # keyword lists, because it opens the mixing-distribution state.
-    found.add('mixed')
-    # Metavariable placeholders such as <DISTRIBUTION> belong to the help text.
-    return {w for w in found if not w.startswith('<')}
+def classed_words(groups=None):
+    """The keywords and atoms decl.xml lists, from aggregate's word groups.
 
+    Parameters
+    ----------
+    groups : dict, optional
+        Group name to words, as ``decl_words()`` returns them. Read from the
+        installed aggregate when omitted.
 
-def all_pool(path):
-    """aLL's keyword pool, split into keywords and the distortion atoms."""
-    groups = json.loads(Path(path).read_text(encoding='utf-8'))
-    atoms = set(groups['distortions'])
+    Returns
+    -------
+    keywords, atoms : set of str
+        Every word outside the ``distortions`` group is a keyword; a word
+        found only in ``distortions`` is an atom.
+    """
+    groups = decl_words() if groups is None else groups
     keywords = set()
     for name, words in groups.items():
-        if not name.startswith('_') and name != 'distortions':
-            keywords.update(words)
+        if name != 'distortions':
+            keywords.update(words)   # severities is a dict: its keys are the words
+    atoms = set(groups['distortions']) - keywords
     return keywords, atoms
 
 
 def items(words, per_line=6):
     """Format a sorted word list as skylighting <item> lines."""
-    words = sorted(words, key=str.lower)
+    words = sorted(words, key=lambda w: (w.lower(), w))
     return '\n'.join('      ' + ''.join(f'<item>{w}</item>' for w in words[i:i + per_line])
                      for i in range(0, len(words), per_line))
 
 
-def main(pool_path):
+def main():
     """Write decl.xml and report the size of each list."""
-    pool_keywords, atoms = all_pool(pool_path)
-    keywords = (agglexer_words() | pool_keywords) - atoms
-    xml = TEMPLATE.format(keywords=items(keywords), atoms=items(atoms))
+    import aggregate
+    keywords, atoms = classed_words()
+    xml = TEMPLATE.format(version=aggregate.__version__,
+                          keywords=items(keywords), atoms=items(atoms))
     OUT.write_text(xml, encoding='utf-8', newline='\n')
-    print(f'wrote {OUT}: {len(keywords)} keywords, {len(atoms)} atoms')
+    print(f'wrote {OUT} from aggregate {aggregate.__version__}: '
+          f'{len(keywords)} keywords, {len(atoms)} atoms')
 
 
 TEMPLATE = '''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE language SYSTEM "language.dtd">
 <!--
   DecL, the aggregate declaration language, colored as the aggregate Loss Lab
-  colors it. Generated by tools/gen_decl_xml.py from aggregate's AggLexer and
-  aLL's decl-keywords.json; never edit by hand. Regenerate when either gains a
-  word, and bump the kit.
+  colors it. Generated by tools/gen_decl_xml.py from aggregate {version}'s
+  decl_words(); never edit by hand. Regenerate when aggregate gains a word,
+  and bump the kit.
 -->
 <language name="DecL" section="Scientific" version="2" kateversion="5.0"
           extensions="*.agg;*.dec;*.decl"
@@ -154,6 +154,6 @@ TEMPLATE = '''<?xml version="1.0" encoding="UTF-8"?>
 '''
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 1:
         sys.exit(__doc__.split('Notes')[0].strip())
-    main(sys.argv[1])
+    main()

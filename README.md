@@ -59,11 +59,15 @@ kernel.
 
 ## Regenerating decl.xml
 
-`decl.xml` is generated, never edited. When `aggregate` or aLL gains a DecL word, regenerate it from
-aLL's keyword pool and bump the kit:
+`decl.xml` is generated, never edited. Its words come from the installed `aggregate`
+(`aggregate.decl_words`), the same list aLL reads: distortion names are atoms, and every other DecL
+word is a keyword. When aggregate gains a DecL word, upgrade it here, regenerate, check, and bump the
+kit:
 
 ```powershell
-uv run python tools\gen_decl_xml.py <aggregate-api>\web\src\decl-keywords.json
+uv lock --upgrade-package aggregate --refresh; uv sync
+uv run python tools\gen_decl_xml.py
+uv run python tools\check_decl_xml.py
 ```
 
 ## Using it in a project
