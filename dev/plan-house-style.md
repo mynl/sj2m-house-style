@@ -678,3 +678,14 @@ Steve's rulings on the [house-review] questions, and the changes made from them.
   | a to z | 11943 | 12502 | 12706 | 12823 | 13120 |
 
   Under STIX Two, numbers measure 1% under the table and lowercase 5% over it, so the house's tables are close to right today. The Fira deck broke numbers because Fira's set 6% wider.
+- **Rulings, later on 2026-10-19.** aggregate's own figure face is STIXGeneral, to match the house; aLL is unaffected, since it renders charts from the chart IR. The GT plan stays a started draft until Steve's own list is ready. The aggregate plans and their consumer plans are written, all uncommitted:
+  - `[Library-Figures]`: `V:\worktrees\aggregate_REFACTOR\dev\plan-library-figures.md`, with this repository's `dev\plan-library-figures.md`.
+  - `[DecL-Word-List]`: `V:\worktrees\aggregate_REFACTOR\dev\plan-decl-word-list.md`, with plans of the same name in `V:\dev\aggregate-api\dev\`, `V:\dev\aggregate-asp\dev\` and this repository's `dev\`.
+- **Rulings on the aggregate plans (Steve, 2026-10-19).** `fit_page` is accepted, despite the 2026 rejection of plotting settings in aggregate. The 25 words aLL colors outside the grammar and the registry stop being colored. LIB (the aggregate session) is executing both library plans. Steve committed them as `9adf65c`, and the rulings were passed to LIB rather than written into files it is working on.
+- **aggregate 1.6.0 landed on `dev`** (`309cbab`), not yet pushed or on PyPI: the DecL word list (1.6.0a1), `fit_page` (1.6.0a2) and the house type in library figures (1.6.0a3). LIB recorded the rulings and retired both library plans to `dev\done\`. The two house-side plans now carry the 1.6.0 facts and wait for the PyPI release and Steve's go. aLL's session reviewed its own half and also waits for PyPI.
+
+### Execution resumed, 2026-10-19
+
+Steve, once aggregate 1.6.0 was on PyPI: "go!!". That approves the two kit plans written from review round 3 and lifts the stop before [rules]. Order: the two kit plans, one bump each, then [rules], then the migrations, so each project migrates once onto `aggregate>=1.6.0`.
+
+- **[library-figures]** 1.12.0, by `dev\plan-library-figures.md`, whose execution log has the detail. `figures()` and `configure()` hand aggregate the target's page through `fit_page`, so `Aggregate.plot()` is 6.30in wide at 9 and 8pt in the gallery article and 5.28 × 2.00in on the deck. `Aggregate.plot()` returns its figure, so a cell ending in the call shows it twice unless the call ends in `;`, which every migration must watch for.

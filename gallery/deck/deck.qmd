@@ -204,6 +204,14 @@ density(ax0)
 log_density(ax1)
 ```
 
+## A figure the library draws
+
+```{python}
+#| label: deck-fig-library
+#| echo: false
+books[100].plot();
+```
+
 ## References
 
 ::: {#refs}

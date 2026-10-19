@@ -9,7 +9,7 @@ name = "house-style"
 version = "0.0.0"
 requires-python = ">=3.13"
 dependencies = [
-    "aggregate>=1.2.0",
+    "aggregate>=1.6.0",
     "greater_tables>=7.0.0",
     "jupyter",
     "matplotlib",

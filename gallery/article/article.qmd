@@ -170,6 +170,16 @@ for ax, title in zip(axs, ('Density', 'Log density', 'Distribution')):
     ax.set_title(title)
 ```
 
+A figure that `aggregate` draws is sized by the library, not by `figure`. Its two panels would be
+7.0in wide, wider than the text. `figures` tells the library the width of the page, so the plot is
+drawn at the text width, and its type is the same 9 and 8pt as the figures above.
+
+```{python}
+#| label: fig-library
+#| fig-cap: "A figure drawn by the library: the book with 100 expected claims"
+books[100].plot();
+```
+
 # Programs in DecL
 
 The same models are written in DecL, the language of `aggregate` and the aggregate Loss Lab (aLL).

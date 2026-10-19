@@ -36,7 +36,10 @@ below is a default, and a project or document can override any of them.
   width, 3.0 × 2.2 inches in documents, the format's default. `figure('three-quarter')` gives one
   that needs more room, and `figure('full', cols=3)` a row of panels; `figsize()` gives the same
   sizes as a tuple. Size a figure in code: under Jupyter a cell's `fig-width` only scales the
-  finished image, and the type shrinks with it.
+  finished image, and the type shrinks with it. A figure `aggregate` draws, such as `a.plot()`,
+  follows the page: with aggregate 1.6.0 or later, `figures()` fits it to the text width and the
+  house type. End such a call with `;`, since the method returns its figure and Jupyter would
+  otherwise show it twice.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house

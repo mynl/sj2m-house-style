@@ -15,6 +15,12 @@ slide can take a different face with a one-line change.
 ``configure(target=...)`` picks one, once, in the project's setup; a document
 is the default. ``figures()`` then applies the figure style for it.
 
+**Library figures.** A figure ``aggregate`` draws, such as ``a.plot()``, is
+sized by the library, not by ``figure()``. ``figures()`` and ``configure()``
+tell aggregate the target's text width and height cap through
+``aggregate.plots.fit_page``, so a library figure wider than the page is drawn
+at the page width, with the house type, rather than drawn wider and shrunk.
+
 **Tables.** ``GT`` is ``greater_tables.GT`` with the house style. It publishes
 all three types, html, latex and plain text, and Quarto takes the right one for
 each format: LaTeX in a PDF, HTML on the web. No document pins or detects its
@@ -107,13 +113,29 @@ def configure(target='document'):
     if target not in TARGETS:
         raise ValueError(f'target {target!r} is not one of {sorted(TARGETS)}')
     _target = target
+    _fit_library_figures()
+
+
+def _fit_library_figures():
+    """Tell aggregate the current target's page, when aggregate can be told.
+
+    The kit does not require aggregate, and an aggregate before 1.6.0 has no
+    ``fit_page``; either way its figures keep their own size, as before.
+    """
+    try:
+        from aggregate.plots import fit_page
+    except ImportError:
+        return
+    target = TARGETS[_target]
+    fit_page(width=target['text_width'], max_height=target['max_height'])
 
 
 def figures(face=None):
     """Apply the house figure style for the current target.
 
     Call once in a project's setup, in place of ``aggregate.style.use()``. It
-    applies ``house.mplstyle`` and then the face the target names.
+    applies ``house.mplstyle`` and then the face the target names, and fits
+    aggregate's own figures to the target's page.
 
     Parameters
     ----------
@@ -131,6 +153,12 @@ def figures(face=None):
     The style carries no ``figure.figsize``. Quarto sets the size from each
     format's ``fig-width`` and ``fig-height`` when the kernel starts, and the
     style leaves it alone.
+
+    A library figure is fitted, not scaled: aggregate shrinks one wider than
+    the text to the text width, never below 2in high nor above the target's
+    cap, and draws it at that size, so its type is the style's 9 and 8pt. A
+    narrower one keeps its size. A two-panel ``Aggregate.plot()`` is 6.3 ×
+    2.2in in a document and 5.3 × 2.0in on a slide.
     """
     import matplotlib as mpl
     import matplotlib.pyplot as plt
@@ -139,6 +167,7 @@ def figures(face=None):
         raise ValueError(f'face {face!r} is not one of {sorted(FACES)}')
     plt.style.use(MPLSTYLE)
     mpl.rcParams.update(FACES[face])
+    _fit_library_figures()
 
 
 def figsize(width='half', rows=1, cols=1, height=None):

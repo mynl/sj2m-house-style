@@ -3,6 +3,22 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.12.0] - 2026-10-19
+
+### Changed
+
+- A figure `aggregate` draws, such as `Aggregate.plot()`, now fits the page: `figures()` and
+  `configure()` give the library the target's text width and height cap, so the figure is drawn
+  at the text width with 9 and 8pt type. A two-panel plot is 6.3 × 2.2in in a document and
+  5.3 × 2.0in on a slide; it was 7.0in wide and shrunk, type and all.
+- Needs aggregate 1.6.0 or later. With an older aggregate, or none, library figures keep their
+  own size, as before.
+- The kit's own environment requires `aggregate>=1.6.0`.
+
+### Added
+
+- The gallery article and deck each show a library figure beside the house figures.
+
 ## [1.11.0] - 2026-10-19
 
 ### Changed
