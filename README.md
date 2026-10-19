@@ -45,8 +45,8 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
-  red. The faces are the documents': serif text and mathematics, with the title, frame titles,
-  section pages and block titles in Lato. Code is 6pt, and its shaded box spans the text width,
+  red, with small square bullets. The faces are the documents': serif text and mathematics, with
+  the title, frame titles, section pages and block titles in Lato. Code is 6pt, and its shaded box spans the text width,
   as a block does. The deck macros (full-bleed images, red callouts, QR cards) come with it. Two
   columns span exactly the width of one. A deck's setup calls `configure(target='slide')`, which sets the table budget to the
   frame width.

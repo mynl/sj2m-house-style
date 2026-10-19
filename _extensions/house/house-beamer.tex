@@ -297,6 +297,15 @@
 \addtobeamertemplate{itemize/enumerate subbody end}{}{\addvspace{\bulletgap}}
 \addtobeamertemplate{itemize/enumerate subsubbody end}{}{\addvspace{\bulletgap}}
 
+%------------------------------------------------------------------- bullets
+% Small square bullets in place of the themes' round ones: a square well under
+% the text size, raised to sit level with the middle of the lowercase, and
+% smaller again below the top level. They take the structure color, the house
+% red. Taken from the education decks' old beamer-style.tex.
+\setbeamertemplate{itemize item}{\tiny\raise1.5pt\hbox{$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\fontsize{4}{4}\selectfont\raise1.75pt\hbox{$\blacksquare$}}
+\setbeamertemplate{itemize subsubitem}{\fontsize{4}{4}\selectfont\raise1.75pt\hbox{$\blacksquare$}}
+
 %---------------------------------------------------------- blocks and lists
 % A level-three heading inside a slide becomes a beamer block, and between the
 % block title and its first bullet beamer leaves the body's top padding AND the

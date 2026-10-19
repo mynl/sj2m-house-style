@@ -3,6 +3,13 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.17.0] - 2026-10-19
+
+### Changed
+
+- Deck bullets are small squares in the house red, in place of the themes' round ones, with a
+  smaller square below the top level.
+
 ## [1.16.0] - 2026-10-19
 
 ### Fixed
