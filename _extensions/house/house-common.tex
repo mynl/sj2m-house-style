@@ -2,9 +2,20 @@
 % house-common.tex -- the preamble shared by documents and slides
 %
 % Loaded first by house-pdf and house-beamer, ahead of house.tex or
-% house-beamer.tex. It holds what a page and a slide treat alike: code and
-% printed output.
+% house-beamer.tex. It holds what a page and a slide treat alike: tables, the
+% math sans alphabet, code and printed output.
 %==============================================================================
+
+%-------------------------------------------------------------- math alphabets
+% Expectation is written \mathsf{P}. By default unicode-math sets \mathsf in the
+% text sans family, which is Lato, the heading face; in a document that named no
+% sans it was Latin Modern Sans. `sym` takes the letter from the math font's own
+% sans-serif alphabet instead, which STIX Two Math draws to match the rest of
+% the mathematics. Guarded, because unicode-math is loaded only when a math font
+% is named.
+\makeatletter
+\@ifundefined{unimathsetup}{}{\unimathsetup{mathsf=sym}}
+\makeatother
 
 %---------------------------------------------------------------------- tables
 % greater_tables 7 draws a table with its `tabular` emitter: one real tabular

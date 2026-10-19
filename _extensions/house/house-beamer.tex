@@ -3,8 +3,8 @@
 %
 % Loaded by the house-beamer format, after house-common.tex, which carries the
 % code treatment and the table packages that documents and slides share. The
-% format keys in _extension.yml carry the canvas, the themes, the Fira fonts and
-% the link colors.
+% format keys in _extension.yml carry the canvas, the themes, the fonts and the
+% link colors.
 %
 % Built on 2026-10-18 from aggregate\presentations\agg-beamer.tex, as it stood
 % in that repository's working tree (with the QR-card section, then
@@ -113,6 +113,26 @@
 
 % Nothing navigates a slide deck with those buttons.
 \beamertemplatenavigationsymbolsempty
+
+%--------------------------------------------------------------------- the faces
+% Text and mathematics are serif, as on the page; sans mathematics reads badly.
+% Headings are sans: the title and subtitle, frame titles, section pages and
+% block titles (an alert or example block inherits its title font from the
+% plain block). The serif theme is what pandoc's template asks for whenever a
+% main font is named; it is stated here so the deck does not depend on that.
+%
+% Deferred, and that is load bearing: the font and inner themes set these
+% elements again after the header includes, and a \setbeamerfont made in the
+% preamble came out serif. From \AtBeginDocument it holds.
+\usefonttheme{serif}
+\AtBeginDocument{%
+  \setbeamerfont{title}{family=\sffamily}%
+  \setbeamerfont{subtitle}{family=\sffamily}%
+  \setbeamerfont{frametitle}{family=\sffamily}%
+  \setbeamerfont{section title}{family=\sffamily}%
+  \setbeamerfont{part title}{family=\sffamily}%
+  \setbeamerfont{block title}{family=\sffamily}%
+}
 
 % One number controls two things: body text is inset by this much, and the
 % metropolis frametitle is outdented by the same amount, which is what gives the
@@ -318,12 +338,13 @@
 % Pandoc defines Highlighting with no font size, so code is set at body size: on
 % a slide that is about eight tokens to the line and it wraps constantly.
 %
-% \codesize is the single dial. \scriptsize (8pt at an 11pt base) was still far
-% too big for a real code listing on this canvas, and \tiny (6pt) overshoots, so
-% this is an explicit intermediate. Raise the pair to grow it; the second number
-% is the baseline skip and wants to stay about 1.2x the first.
+% \codesize is the single dial, at 6pt (Steve's choice, 2026-10-19, from
+% specimens at 5.5, 7 and 9pt). The code face is scaled to the text face's
+% lowercase height, so the size is relative to STIX Two. Raise the pair to grow
+% it; the second number is the baseline skip and wants to stay about 1.2x the
+% first.
 \makeatletter
-\renewcommand\codesize{\@setfontsize\codesize{5.5}{6.6}}
+\renewcommand\codesize{\@setfontsize\codesize{6}{7.2}}
 \makeatother
 
 % house-common.tex hands \codesize to \fvset, which sizes code and the
@@ -336,18 +357,21 @@
 % Quarto emits those before the header includes.
 \definecolor{shadecolor}{HTML}{F6F6F6}
 
-% The box runs \codebleed wider than the text block on each side, because code
-% wants horizontal room and prose does not. \codebleed must stay BELOW the 12mm
-% text margin set above: at exactly 12mm the box is flush with the paper edge,
-% beyond it the box runs off the sheet and the first characters are cut.
+% The box spans the text block exactly, so its edges fall on the same margins as
+% a paragraph, a block's tinted ground, or a pair of columns. framed's colorbox
+% adds \fboxsep beyond the minipage on each side, so the minipage is made
+% 2\fboxsep narrower than the line and moved right by \fboxsep: \codebleed and
+% \codeshift are each -\fboxsep. Until 1.11.0 the box ran 8mm past the text on
+% each side; a deck that wants that back sets both lengths to 8mm. Either must
+% stay below the 12mm text margin set above, or the box runs off the sheet.
 %
 % \codeshift is the left shift and is normally the same number. They are two
 % lengths rather than one so a block can narrow the box without also moving it,
 % which is what centering the listing inside a block requires.
 \newlength{\codebleed}
-\setlength{\codebleed}{8mm}
+\setlength{\codebleed}{-\fboxsep}
 \newlength{\codeshift}
-\setlength{\codeshift}{8mm}
+\setlength{\codeshift}{-\fboxsep}
 
 % Widening it is fiddlier than it looks. changepage's adjustwidth is inert here:
 % framed's snugshade sizes itself from \hsize, the frame's text width, not from

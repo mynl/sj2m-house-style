@@ -156,11 +156,15 @@ environment on D:. That is almost certainly what happened. It is fixed first, in
 
 | Role | Documents | Slides | HTML |
 |---|---|---|---|
-| text | STIX Two Text | Fira Sans | the project's theme |
-| math | STIX Two Math | Fira Math | MathJax |
-| headings | STIX Two Text, bold (KOMA `disposition` set to `\rmfamily`) | Fira Sans | the project's theme |
-| code | DejaVu Sans Mono, matched to the lowercase height | DejaVu Sans Mono | the project's theme |
-| figures | see "Figures" | | |
+| text | STIX Two Text | STIX Two Text | the project's theme |
+| math | STIX Two Math | STIX Two Math | MathJax |
+| headings | Lato Semibold (KOMA `disposition`, sans) | Lato Semibold (title, frame titles, section pages, block titles) | the project's theme |
+| code | DejaVu Sans Mono, matched to the lowercase height | DejaVu Sans Mono, 6pt | the project's theme |
+| figures | STIXGeneral, from matplotlib (see "Figures") | STIXGeneral | |
+
+This table was revised at review round 3 (2026-10-19). Until 1.11.0, slides were Fira Sans and Fira
+Math throughout and document headings were STIX Two bold; the paragraph below gives the original
+reasoning for STIX Two and DejaVu Sans Mono, which stands.
 
 STIX Two is designed for scientific publishing, with text and math drawn as a matched pair. It is
 the successor to the STIX fonts that publishers such as Wiley set books in. Fira Sans is the face
@@ -508,8 +512,10 @@ In order:
 1. `check-house.ps1` lists every Quarto project in scope at the current version, reports no `.venv`
    on D: that is not a link, and finds no live reference to a `prefob*.tex`, `agg-beamer.tex` or
    `beamer-style.tex`, and no `\PY` block.
-2. `pdffonts` on every PDF lists only STIX Two Text, STIX Two Math, Fira Sans, Fira Math and DejaVu
-   Sans Mono: no Latin Modern and no Consolas.
+2. `pdffonts` on every PDF lists only STIX Two Text, STIX Two Math, Lato (Semibold, and any other
+   Lato face the headings call for), DejaVu Sans Mono, and the figure face STIXGeneral (DejaVu Sans
+   where a figure asks for the sans face): no Latin Modern, no Fira and no Consolas. Revised at
+   review round 3 to admit the figure faces and the heading face.
 3. A DecL program looks the same in a paper, a book, a deck, a web page and aLL.
 4. One page of each kind (article, book chapter, slide), printed side by side, reads as one house.
 5. Nothing under `Websites\`, `KOG-blog\`, `sell-sheet\` or `PMIR\Python\` has changed.
@@ -635,3 +641,40 @@ Steve's rulings on the [house-review] questions, and the changes made from them.
   - Half is 48% rather than the specimen's 3.1in, so that two halves match two 48% columns on a slide.
   - The gallery article now shows a half-width figure and a full row of three, and drops the sans comparison. The deck sizes its figures with `figure`.
   - On the book's web page the half figure shows at 437 × 313 CSS pixels. The style's 144 dpi puts its labels at about body-text size there.
+- **Specimens for round 2**, in the gitignored `tmp\`, not committed:
+  - `tmp\slide-serif\slide-bodies.png` shows six serif bodies, each with its own math and Lato headings: STIX Two, XCharter, TeX Gyre Schola, TeX Gyre Pagella, Erewhon and Libertinus Serif.
+  - `tmp\slide-serif\slide-heads-1.png` and `slide-heads-2.png` show twelve heading faces over a STIX Two body.
+  - `tmp\slide-serif\slide-code.png` shows code at 5.5, 7 and 9pt.
+  - `tmp\three-up\three-up.png` shows an article page, a book chapter page and a slide, headed in Lato Bold against Cabin SemiBold.
+- **Findings from building them.**
+  - **Font option lists merge with the kit's; they do not replace them.** A deck that set `mainfontoptions` produced `\setmainfont[BoldFont=FiraSans-Bold.otf,...,BoldFont=STIXTwoText-Bold.otf,...]`. fontspec takes the last value for each key, so an override works only when it names every key the kit names. `include-in-header` adds to the kit's files the same way.
+  - **A document's top-level `header-includes` never reached the LaTeX under `house-beamer`.** The same lines worked through `include-in-header` in the format block.
+  - **Quarto's beamer template emits `\usefonttheme{serif}` itself when `mainfont` is set**, so slide text is in the main font. Beamer heading fonts set in the preamble are reset by the theme. They hold only from `\AtBeginDocument`.
+  - **Under tectonic, Quarto runs pandoc straight to PDF, so `keep-tex` keeps nothing.** `quarto render x.qmd -o x.tex` writes the LaTeX.
+  - **greater_tables sizes TikZ columns from one fixed table of serif (Times-like) glyph widths** (`render/textlength.py`). That is why a table set in Fira Sans, whose digits are wider, wraps a number at its minus sign.
+
+### Review round 3, 2026-10-19
+
+- **Rulings.**
+  - **Slide text and math are STIX Two**, the documents' face, so the house has one serif.
+  - **Headings everywhere are Lato Semibold**: document headings and titles, and on slides the title, frame titles, section pages and block titles.
+  - **Slide code is 6pt**, to be tried, and its box keeps the same left and right margins as the rest of the slide.
+  - **greater_tables gets a plan**, written in its own repository (below).
+  - **The aggregate plans are not yet approved.** Steve asked what they would do; Claude explains before writing anything in the aggregate worktree.
+- **[house-faces]** 1.11.0.
+  - Both PDF formats name `sansfont: Lato-Regular.ttf` with `BoldFont=Lato-Semibold.ttf`, `ItalicFont=Lato-Italic.ttf` and `BoldItalicFont=Lato-SemiboldItalic.ttf`, all confirmed in tectonic's bundle by probe. Headings are bold (KOMA's `disposition`, beamer's `structurebold`), so the Semibold is what shows.
+  - `house.tex` sets `disposition` to `\sffamily` where it was `\rmfamily`. Description labels stay in the text face, bold.
+  - `house-beamer.tex` states `\usefonttheme{serif}` and, from `\AtBeginDocument`, sets the title, subtitle, frame title, section title, part title and block title in the sans. This is the specimen's `heads-sans.tex` with `part title` added.
+  - `\unimathsetup{mathsf=sym}` moves from `house.tex` to `house-common.tex`. Without it a slide's `\mathsf{P}` would come out in Lato.
+  - `\codesize` on slides is 6/7.2pt. `\codebleed` and `\codeshift` default to `-\fboxsep`, so the shaded box spans the text block exactly. Measured on the gallery deck with PyMuPDF: the code boxes run from x = 34.0 to 414.2pt, the same as the block grounds and the text margins, and the code starts 3pt inside. Before this they ran 8mm past the text on each side.
+  - `pdffonts` on all four gallery PDFs lists STIX Two Text (four faces), STIX Two Math, Lato-Semibold, DejaVu Sans Mono and the STIXGeneral figure faces, and nothing else. Lato Regular is named but never used, so it is not embedded.
+  - The Fonts table and acceptance 2 above are revised to match.
+  - Review sheet, gitignored: `tmp\house-1.11.0.png`, with an article page, a book chapter page and five slides.
+- **[gt-plan]** `V:\dev\greatest-tables\dev\plan-font-metrics.md`, uncommitted there. The plan measures table text in the face the document uses and stops numbers breaking. Advance widths read from the bundle's font files with fontTools, against GT's glyph table:
+
+  | Text | GT table | STIX Two Text | Latin Modern | Lato | Fira Sans |
+  |---|---|---|---|---|---|
+  | `-1.95e-05` | 3860 | 3814 | 3888 | 4408 | 4108 |
+  | a to z | 11943 | 12502 | 12706 | 12823 | 13120 |
+
+  Under STIX Two, numbers measure 1% under the table and lowercase 5% over it, so the house's tables are close to right today. The Fira deck broke numbers because Fira's set 6% wider.

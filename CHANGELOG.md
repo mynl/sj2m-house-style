@@ -3,6 +3,20 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.11.0] - 2026-10-19
+
+### Changed
+
+- Headings and titles are Lato Semibold in articles, books and decks, so the three read as one
+  house. Document headings were STIX Two bold.
+- Slide text and mathematics are STIX Two, as in documents; slide headings, frame titles,
+  section pages and block titles are Lato. Slides were Fira Sans and Fira Math throughout.
+- Slide code is 6pt, up from 5.5pt, and its shaded box spans the text width, flush with a block
+  or a pair of columns. It ran 8mm past the text on each side.
+- `\mathsf{P}` on a slide takes STIX Two Math's sans P, as documents already did.
+- Rebuilt documents and decks change: page breaks move with the new heading face, and a deck
+  reflows under the serif text.
+
 ## [1.10.0] - 2026-10-18
 
 ### Changed

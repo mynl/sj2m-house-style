@@ -8,26 +8,17 @@
 %==============================================================================
 
 %-------------------------------------------------------------------- headings
-% KOMA sets headings, the title and description labels in sans by default. The
-% house sets them in the text face, bold, so a page carries one family of type
-% and not two. Guarded, because a project that overrides the class with a
-% standard one (article, report, book) has no KOMA font commands at all.
+% Headings and the title are set in the sans, Lato Semibold (the sans font's
+% bold), as on a slide, so an article, a book and a deck read as one house.
+% KOMA's `disposition` is sans and bold by default; \sffamily is stated so the
+% house does not depend on that. Description labels are text, not headings, so
+% they take the text face, bold. Guarded, because a project that overrides the
+% class with a standard one (article, report, book) has no KOMA font commands.
 \makeatletter
 \@ifundefined{addtokomafont}{}{%
-  \addtokomafont{disposition}{\rmfamily}%
+  \addtokomafont{disposition}{\sffamily}%
   \setkomafont{descriptionlabel}{\normalfont\bfseries}%
 }
-\makeatother
-
-%-------------------------------------------------------------- math alphabets
-% Expectation is written \mathsf{P}. By default unicode-math sets \mathsf in the
-% text sans family, and the house names no sans for documents, so the P came
-% out in Latin Modern Sans, the one TeX default face left in the page. `sym`
-% takes the letter from the math font's own sans-serif alphabet instead, which
-% STIX Two Math draws to match the rest of the mathematics. Guarded, because
-% unicode-math is loaded only when a math font is named.
-\makeatletter
-\@ifundefined{unimathsetup}{}{\unimathsetup{mathsf=sym}}
 \makeatother
 
 %------------------------------------------------------------- float placement

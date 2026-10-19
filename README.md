@@ -12,9 +12,10 @@ below is a default, and a project or document can override any of them.
 - **Page.** A4, 11pt, 2.5cm margins, one sided: a text block 16.0cm (455pt) wide. Articles use
   `scrartcl`, the default; a book sets `documentclass: scrreprt` in its `_quarto.yml`. Figures and
   tables stay where they are written.
-- **Fonts.** STIX Two Text and STIX Two Math; headings in the text face, bold; DejaVu Sans Mono for
-  code, scaled to the lowercase height. Every face comes from tectonic's bundle, so a render does
-  not depend on the fonts installed on the machine. `\mathsf{P}` takes the math font's sans P.
+- **Fonts.** STIX Two Text and STIX Two Math for text and mathematics, on the page and on a slide;
+  headings and titles in Lato Semibold; DejaVu Sans Mono for code, scaled to the lowercase height.
+  Every face comes from tectonic's bundle, so a render does not depend on the fonts installed on
+  the machine. `\mathsf{P}` takes the math font's sans P.
 - **Citations.** `house.csl`, author-date in the Springer form the Journal of Risk and Uncertainty
   uses. The kit owns it outright, so a render needs no network, and house changes to the citation
   style are made there. A project overrides it with its own `csl:`.
@@ -39,9 +40,10 @@ below is a default, and a project or document can override any of them.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
   lines. It sets no Bootstrap theme and no fonts: those stay with the project.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
-  red. Text is Fira Sans and Fira Math, and code is set at the small `\codesize`. The deck macros
-  (full-bleed images, red callouts, QR cards) come with it. Two columns span exactly the width
-  of one. A deck's setup calls `configure(target='slide')`, which sets the table budget to the
+  red. The faces are the documents': serif text and mathematics, with the title, frame titles,
+  section pages and block titles in Lato. Code is 6pt, and its shaded box spans the text width,
+  as a block does. The deck macros (full-bleed images, red callouts, QR cards) come with it. Two
+  columns span exactly the width of one. A deck's setup calls `configure(target='slide')`, which sets the table budget to the
   frame width.
 
 ## Python
