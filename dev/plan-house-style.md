@@ -1,7 +1,7 @@
 # Plan: one house style for every Quarto document
 
 Status: approved and executing (2026-10-18). Stopped at [house-review] until Steve's "go" on
-2026-10-19; [rules] and the migrations then ran, the education decks at 16:9, except
+2026-10-19; [rules] and the migrations then ran, the education decks back at 28:17, except
 `presentations`, PMIR's execution and three notes, which wait on Steve (execution log, "Execution
 resumed"). Originally: final 2026-10-15,
 awaiting approval. Revised the same day with Steve's rulings
