@@ -2,11 +2,12 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.13.0
+version: 1.14.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:
-    # A document writes `format: house-pdf`, `house-html` or `house-beamer`.
+    # A document writes `format: house-pdf`, `house-html` or `house-beamer`;
+    # `house-latex` writes a house-pdf render's LaTeX without compiling it.
     # Anything set here is a default: a project's _quarto.yml, a profile, or a
     # document's front matter overrides it.
     common:
@@ -30,7 +31,8 @@ contributes:
         - bold-table-headers.lua
         - columns-text-width.lua
 
-    pdf:
+    # The anchor lets `house-latex` (below) carry exactly these settings.
+    pdf: &house-pdf
       pdf-engine: tectonic
       # Without --print tectonic swallows the TeX engine's own message, and
       # -Zcontinue-on-errors reports every LaTeX error in one pass instead of
@@ -84,6 +86,12 @@ contributes:
       include-in-header:
         - house-common.tex
         - house.tex
+
+    # The LaTeX a house-pdf render compiles, written out and not compiled, for
+    # chasing a LaTeX error. A book cannot keep-tex, so its render script adds
+    # this format through a profile. The same settings as pdf, by the anchor,
+    # so the two cannot drift.
+    latex: *house-pdf
 
     html:
       # The web page takes the house's code, DecL, table and figure treatment

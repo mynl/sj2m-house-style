@@ -3,6 +3,14 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.14.0] - 2026-10-19
+
+### Added
+
+- `house-latex` writes the LaTeX a `house-pdf` render compiles, with the same settings, without
+  compiling it. A book cannot keep its `.tex`, so its `-Latex` render adds this format through a
+  profile; a plain `latex` format would lose the house preamble and fonts.
+
 ## [1.13.0] - 2026-10-19
 
 ### Changed

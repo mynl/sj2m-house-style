@@ -7,7 +7,9 @@ and commits, so a project still builds from a clone with nothing outside its rep
 ## What the house sets
 
 The extension contributes three formats, `house-pdf`, `house-html` and `house-beamer`. Each setting
-below is a default, and a project or document can override any of them.
+below is a default, and a project or document can override any of them. A fourth, `house-latex`,
+writes the LaTeX a `house-pdf` render compiles without compiling it, for chasing a LaTeX error in a
+book, which cannot keep its `.tex`; add it through a profile, as the books' `-Latex` switch does.
 
 - **Page.** A4, 11pt, 2.5cm margins, one sided: a text block 16.0cm (455pt) wide. Articles use
   `scrartcl`, the default; a book sets `documentclass: scrreprt` in its `_quarto.yml`. Figures and
