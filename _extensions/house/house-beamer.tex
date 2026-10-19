@@ -114,6 +114,31 @@
 % Nothing navigates a slide deck with those buttons.
 \beamertemplatenavigationsymbolsempty
 
+% The title page is metropolis's, with one change: its height. Metropolis sets
+% the title block in a minipage \paperheight tall, which fits the plain frame
+% its own \maketitle opens. Pandoc opens an ordinary frame, \frame{\titlepage},
+% whose text area is \textheight less the `t` top skip, so every title frame
+% overflowed by 32.2pt on any canvas and the block sat 6pt below the middle of
+% the page. Sized to the frame instead, it fits and sits within 3pt of the
+% middle. Set in vertical mode, so no \parskip or \parindent comes with it.
+\makeatletter
+\setbeamertemplate{title page}{%
+  \par\nointerlineskip
+  \vbox to\dimexpr\textheight-\beamer@frametopskip\relax{%
+    \ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
+    \vfill
+    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+    \usebeamertemplate*{title separator}
+    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+    \ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
+    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+    \vfill
+    \vspace*{1mm}%
+  }%
+}
+\makeatother
+
 %--------------------------------------------------------------------- the faces
 % Text and mathematics are serif, as on the page; sans mathematics reads badly.
 % Headings are sans: the title and subtitle, frame titles, section pages and

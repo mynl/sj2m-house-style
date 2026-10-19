@@ -2,7 +2,7 @@ title: House
 author: Stephen J. Mildenhall
 # The single source of the kit's version. Each installed copy carries it, and
 # tools\check-house.ps1 compares every copy under D:\Projects against this one.
-version: 1.15.0
+version: 1.16.0
 quarto-required: ">=1.10.0"
 contributes:
   formats:

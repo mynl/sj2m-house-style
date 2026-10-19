@@ -3,6 +3,14 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.16.0] - 2026-10-19
+
+### Fixed
+
+- The title frame of every deck no longer overflows. It ran 32pt past the frame on any canvas,
+  which beamer reported as an overfull box on each render. The title block now sits within 3pt of
+  the middle of the page, where it sat 6pt low.
+
 ## [1.15.0] - 2026-10-19
 
 ### Fixed
