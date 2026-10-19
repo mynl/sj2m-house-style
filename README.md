@@ -90,6 +90,10 @@ format:
   house-html: default
 ```
 
+To render one format, name the house one: `quarto render --to house-pdf`. A bare `--to pdf`
+selects Quarto's base format, so the house block, and with it the kit, is skipped and the PDF
+renders through whatever LaTeX is on `PATH`.
+
 Commit the installed `_extensions\house\` with the project. Updating is the same command, run
 deliberately in each project: a kit change reaches a project only when that project takes it.
 **After an update, render fresh.** The freeze cache keys on a document's source, not on the
