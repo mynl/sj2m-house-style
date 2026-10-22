@@ -30,7 +30,7 @@ from ``gt-house-style.md`` are implemented here once:
 
 1. publish html, latex and plain text, and let Quarto choose;
 2. the width budget is the text width of the target, with ``tikz_scale`` 0.9
-   as a ceiling;
+   as a ceiling, and widths are measured in STIX Two, the house text face;
 3. integer-valued floats print as integers;
 4. a column whose name contains ``err`` or ``resid`` prints in scientific
    notation.
@@ -257,10 +257,16 @@ def house_style():
     the table needs it. The budget is the full text width: set short of it,
     the shrink pass narrows columns and wraps cells, which is the wrong
     failure.
+
+    ``tikz_font`` names the face the table is set in, STIX Two Text in a
+    document and on a slide, so that greater_tables (7.2.0 or later)
+    measures column widths in its glyphs. Left at its default, Times, a
+    label sized to its Times width breaks in STIX Two, which is a little
+    wider: "Figure 6" set on two lines.
     """
     from greater_tables import HouseStyle
     return HouseStyle(max_table_width_em=TARGETS[_target]['table_width_em'],
-                      tikz_scale=0.9)
+                      tikz_scale=0.9, tikz_font='stix-two')
 
 
 #: Column names that mark an error or residual (rule 4).

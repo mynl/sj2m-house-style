@@ -3,6 +3,16 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.18.0] - 2026-10-22
+
+### Fixed
+
+- `GT` measures TikZ column widths in STIX Two, the house text face, through greater_tables'
+  `tikz_font`. Measured in Times, the default, a short label could get exactly its Times width
+  and break in STIX Two: "Figure 6" set on two lines. Column widths move by a fraction of an em.
+- Needs greater_tables 7.2.0 or later, the first release with `tikz_font`; the floor in
+  `pyproject.toml` follows, and `uv.lock` holds 8.1.0.
+
 ## [1.17.0] - 2026-10-19
 
 ### Changed

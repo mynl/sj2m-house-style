@@ -596,7 +596,7 @@ wheels = [
 
 [[package]]
 name = "greater-tables"
-version = "7.0.0"
+version = "8.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -604,9 +604,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/48/cc/167933a9a5671b0f61085fb0848e40697c1a80dcf6d5aa6cbfbd05b0d8a6/greater_tables-7.0.0.tar.gz", hash = "sha256:989fd6436ae45680fa6eea93347cda8aa4ace3fc72b9e4422f932019668a88e2", size = 1712151, upload-time = "2026-10-15T15:15:15.573Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/ca/0fb84995b99d05a4ec8281fd8502f24d0ff3ef16fabdca90f9a79bba6e60/greater_tables-8.1.0.tar.gz", hash = "sha256:a912ba01e430168640f10f8e45ab86ee49a526d0001e6897320f86a83bd7bf37", size = 1773530, upload-time = "2026-10-22T09:56:13.179Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4b/dc/d9bae6f77985647d63f46de281602a5a38bccfe00eca446ec456a8673f66/greater_tables-7.0.0-py3-none-any.whl", hash = "sha256:2e66c5296f551d20bf98f8a7fcf919997432e21b81bb8eeb76b2cdfd3f7fe198", size = 379793, upload-time = "2026-10-15T15:15:13.992Z" },
+    { url = "https://files.pythonhosted.org/packages/17/9f/6f41dbb823f986570fc73f533d57f0132566f7a7d870ce3f613e0c8e59a3/greater_tables-8.1.0-py3-none-any.whl", hash = "sha256:0618992f4a391ea7667039e7de451ba465ac153886e30f7087c54fa42e218b6b", size = 394232, upload-time = "2026-10-22T09:56:11.812Z" },
 ]
 
 [[package]]
@@ -633,7 +633,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "aggregate", specifier = ">=1.6.0" },
-    { name = "greater-tables", specifier = ">=7.0.0" },
+    { name = "greater-tables", specifier = ">=7.2.0" },
     { name = "jupyter" },
     { name = "matplotlib" },
     { name = "pandas" },

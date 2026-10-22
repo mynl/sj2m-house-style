@@ -28,7 +28,8 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
   the same fence.
 - **Tables.** `GT` is `greater_tables.GT` with the house style. It publishes HTML, LaTeX and plain
   text, and Quarto takes the right one for each format. The width budget is the text width, set by
-  `configure(target=...)`. Integer-valued floats print as integers, and error columns print in
+  `configure(target=...)`, and column widths are measured in STIX Two, which needs greater_tables
+  7.2.0 or later. Integer-valued floats print as integers, and error columns print in
   scientific notation. `receipt` formats a mixed-type audit record. Frames that `qd` prints stay as
   text. Pipe tables get bold headers in PDF.
 - **Figures.** `figures()` applies `house.mplstyle`, with figure text in STIXGeneral and stix
