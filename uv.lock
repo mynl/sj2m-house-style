@@ -633,7 +633,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "aggregate", specifier = ">=1.6.0" },
-    { name = "greater-tables", specifier = ">=7.2.0" },
+    { name = "greater-tables", specifier = ">=8.1.0" },
     { name = "jupyter" },
     { name = "matplotlib" },
     { name = "pandas" },
