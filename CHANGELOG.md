@@ -3,6 +3,13 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.19.0] - 2026-10-23
+
+### Changed
+
+- In `house-pdf` (and `house-latex`), citations are links to their entries in the references,
+  colored in the blue Quarto gives section, table and figure references. They were plain text.
+
 ## [1.18.0] - 2026-10-22
 
 ### Fixed

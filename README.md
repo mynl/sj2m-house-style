@@ -20,7 +20,8 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
   the machine. `\mathsf{P}` takes the math font's sans P.
 - **Citations.** `house.csl`, author-date in the Springer form the Journal of Risk and Uncertainty
   uses. The kit owns it outright, so a render needs no network, and house changes to the citation
-  style are made there. A project overrides it with its own `csl:`.
+  style are made there. A project overrides it with its own `csl:`. In PDF and on slides a
+  citation links to its entry in the references; in PDF it takes the blue of internal links.
 - **Code.** `house.theme` colors every language in the aggregate Loss Lab palette. In PDF, code and
   printed output are set at `\codesize` (`\footnotesize` in documents) and long lines break.
 - **DecL.** A ```` ```decl ```` fence is colored as the aggregate Loss Lab colors it, by `decl.xml`.
