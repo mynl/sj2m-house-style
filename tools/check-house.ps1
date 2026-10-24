@@ -59,7 +59,7 @@ if (-not $VenvRoot) {
 if (-not $VenvRoot) { Write-Error "No .venv link in $kit to derive the environment root from; pass -VenvRoot." }
 $VenvRoot = $VenvRoot.TrimEnd('\', '/')
 
-# Never governed by the house: ruling 8 of dev\plan-house-style.md, and the
+# Never governed by the house: ruling 8 of dev\done\plan-house-style.md, and the
 # documents Steve kept out at review (2026-10-18).
 $outOfScope = @('Websites', 'KOG-blog', 'sell-sheet', 'art-manufacturing', 'Hacks', 'DOOB-setup')
 # Never worth reading: build output, caches, version control, environments.

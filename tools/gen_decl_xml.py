@@ -12,7 +12,7 @@ regenerate, and bump the kit.
 
 Adapted on 2026-10-18 from the blog's ``KOG-blog/dev/gen_decl_xml.py``, which is
 left alone and keeps its own copy. The blog colors DecL in its own scheme. The
-house follows aLL exactly (ruling 5 of ``dev/plan-house-style.md``), so a
+house follows aLL exactly (ruling 5 of ``dev/done/plan-house-style.md``), so a
 program looks the same in a paper, a book, a deck, a web page and aLL.
 
 Notes
