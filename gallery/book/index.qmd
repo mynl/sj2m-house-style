@@ -2,7 +2,8 @@
 
 This book exists to be looked at. Its chapters carry the elements a book in the tree uses, so that one
 render shows how the house sets each of them in a book, and the same render in HTML shows what the
-house leaves to the project: the Bootstrap theme and the fonts, which here are `cosmo`'s.
+house leaves to the project: the Bootstrap theme, which here is `cosmo`. The text and heading faces
+are the house's on the web as in print.
 
 The first chapter is about computing a distribution, and carries code and programs. The second is
 about exhibits, and carries tables and figures. Both repeat material from the gallery article, so a

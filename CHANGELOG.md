@@ -3,6 +3,20 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [1.20.0] - 2026-10-24
+
+### Changed
+
+- `house-html` sets text in STIX Two Text and headings, the title, navigation and the table of
+  contents in Lato, over any Bootstrap theme, `none` included. A page now matches its PDF and its
+  figures; it was in the theme's sans-serif face (Source Sans Pro under `cosmo`).
+- Headings on the web are Lato Bold where the PDF's are Semibold: Google Fonts serves no Lato
+  Semibold.
+- The faces load from Google Fonts when the page is viewed, so a render fetches nothing. Code keeps
+  the theme's monospace face and mathematics MathJax's own.
+- A project's own `css` loads after the kit's `house.css`, so its rules still win. A project takes
+  the change on its next `quarto add`.
+
 ## [1.19.0] - 2026-10-23
 
 ### Changed

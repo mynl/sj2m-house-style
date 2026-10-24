@@ -12,7 +12,8 @@ format:
 A note in the tree is a standalone document with no `_quarto.yml`, rendered in both formats when it is
 headed for the blog. Quarto looks for a standalone document's extensions in its own directory and in no
 other, so this note carries its own copy of the kit. In HTML the house sets the code, DecL, table and
-figure treatment, and leaves the theme and the fonts to the note, which here takes `cosmo`.
+figure treatment and the text and heading faces, and leaves the Bootstrap theme to the note, which
+here takes `cosmo`.
 
 ## The compound Poisson
 

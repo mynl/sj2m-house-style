@@ -16,8 +16,11 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
   tables stay where they are written.
 - **Fonts.** STIX Two Text and STIX Two Math for text and mathematics, on the page and on a slide;
   headings and titles in Lato Semibold; DejaVu Sans Mono for code, scaled to the lowercase height.
-  Every face comes from tectonic's bundle, so a render does not depend on the fonts installed on
-  the machine. `\mathsf{P}` takes the math font's sans P.
+  Every PDF face comes from tectonic's bundle, so a render does not depend on the fonts installed
+  on the machine. `\mathsf{P}` takes the math font's sans P. On the web page, text is STIX Two Text
+  and headings, the title, navigation and the table of contents are Lato, both loaded from Google
+  Fonts when the page is viewed. Headings there are Lato Bold, because Google serves no Lato
+  Semibold. Code keeps the theme's monospace face and mathematics MathJax's own.
 - **Citations.** `house.csl`, author-date in the Springer form the Journal of Risk and Uncertainty
   uses. The kit owns it outright, so a render needs no network, and house changes to the citation
   style are made there. A project overrides it with its own `csl:`. In PDF and on slides a
@@ -45,7 +48,9 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
   house type. End such a call with `;`, since the method returns its figure and Jupyter would
   otherwise show it twice.
 - **HTML.** `house-html` carries the code, DecL, table and figure treatment, and wraps long code
-  lines. It sets no Bootstrap theme and no fonts: those stay with the project.
+  lines. The Bootstrap theme stays with the project, and the text and heading faces come from the
+  kit's `house.css`, over any theme. A project's own `css` loads after it, so the project's rules
+  win.
 - **Slides.** `house-beamer` uses the 28:17 canvas, metropolis themes, orchid colors and the house
   red, with small square bullets. The faces are the documents': serif text and mathematics, with
   the title, frame titles, section pages and block titles in Lato. Code is 6pt, and its shaded
