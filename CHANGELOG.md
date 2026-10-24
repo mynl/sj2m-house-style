@@ -3,6 +3,20 @@
 All notable changes to the house style kit. The format follows Keep a Changelog, and the version
 follows SemVer; it lives in `_extensions\house\_extension.yml`.
 
+## [Unreleased]
+
+### Added
+
+- `tools\new-writing-project.ps1` starts a standalone note: the folder, the kit, a starter document
+  with the date stamp, `style.py`, a `.gitignore` carrying the data firewall, a `CLAUDE.md` stub,
+  the environment on the dev drive linked as `.venv`, and a git repository with its first commit.
+  It is called as `new-writing-project <folder>` through a function in the PowerShell profile.
+- Every check runs before anything is created: it refuses a folder that exists, lies outside the
+  tree, or sits inside a Quarto project or a git repository, and an environment name already taken.
+  `-DryRun` prints every step and changes nothing.
+- `new-writing-project -Update` reinstalls the kit in the current folder and prints the installed
+  and the kit's versions. The fresh render and the commit stay manual, printed as next steps.
+
 ## [1.20.0] - 2026-10-24
 
 ### Changed

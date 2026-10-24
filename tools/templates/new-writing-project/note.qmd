@@ -1,0 +1,23 @@
+---
+title: "{{name}}"
+author: Stephen J. Mildenhall
+date: now
+metadata-files:
+  - _stamp.yml
+bibliography: D:/Projects/Biblio/uber-library.bib
+format:
+  house-pdf: default
+  house-html: default
+---
+
+```{python}
+#| label: setup
+#| echo: false
+import numpy as np
+import pandas as pd
+from aggregate import build
+from style import GT, figures, show
+figures()
+```
+
+## Introduction

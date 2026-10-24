@@ -104,14 +104,39 @@ renders through whatever LaTeX is on `PATH`.
 
 Commit the installed `_extensions\house\` with the project. Updating is the same command, run
 deliberately in each project: a kit change reaches a project only when that project takes it.
-**After an update, render fresh.** The freeze cache keys on a document's source, not on the
-extension, so frozen output keeps the old look until it is discarded.
+`new-writing-project -Update`, run in the same folder, does the same as the `quarto add` line and
+prints the installed and the kit's versions. **After an update, render fresh.** The freeze cache
+keys on a document's source, not on the extension, so frozen output keeps the old look until it is
+discarded.
 
 ### Overriding
 
 A setting in a project's `_quarto.yml`, in a profile, or in a document's front matter beats the
 house. A journal's demands go in a submission profile, `_quarto-submission.yml`, rendered with
 `quarto render --profile submission`.
+
+## Starting a new note
+
+`tools\new-writing-project.ps1`, called as `new-writing-project` through a one-line function in the
+PowerShell profile, sets up a standalone note as the tree rules describe:
+
+```powershell
+new-writing-project notes\tail-dependence
+```
+
+It creates the folder, installs the kit, and writes a starter document, `tail-dependence.qmd`, with
+the date stamp (`_stamp.yml` and `render.ps1`), `style.py`, `pyproject.toml` with `.python-version`,
+a `.gitignore` carrying the data firewall, and a `CLAUDE.md` stub. It builds the environment in the
+shared environment root, `V:\uv\venvs\tail-dependence`, links it as `.venv`, imports `style` and
+`aggregate` through the link as a smoke test, and makes the first commit in a new git repository.
+`-Python` sets the version (default 3.14) and `-VenvName` the environment's name (default the
+folder's). It makes notes only; an article, a book or a deck is still set up by hand.
+
+Every check runs before anything is created. The script refuses a folder that exists, whose parent
+does not, that lies outside the tree, or inside a Quarto project or a git repository, and an
+environment name already taken. `-DryRun` runs the checks and prints every step, changing nothing.
+With no arguments the script prints a short help; `Get-Help tools\new-writing-project.ps1 -Full`
+shows the long one.
 
 ## The gallery
 

@@ -1,0 +1,34 @@
+# The environment is a link to {{venv}}; never commit it.
+.venv
+__pycache__/
+
+# Quarto build churn.
+.quarto/
+_output/
+_book/
+_site/
+_freeze/
+*_files/
+*.quarto_ipynb
+
+# Rendered output beside the source, in this folder only: the kit's own .tex
+# files under _extensions\house\ must be committed. A hand-written .tex or
+# .html include here is added back by name, as !preamble.tex.
+/*.html
+/*.pdf
+/*.tex
+*.log
+
+# Scratch work.
+tmp/
+
+# Data firewall: no data files in the repository, except synthetic fixtures.
+*.csv
+!fixtures/*.csv
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+.env
+*.local.yaml

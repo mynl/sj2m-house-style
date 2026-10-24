@@ -1,0 +1,4 @@
+# Resting date format for notes in this folder that list this file under
+# metadata-files. render.ps1 replaces it for the length of a render with one
+# that adds the aggregate version and commit, then puts this back.
+date-format: "YYYY-MM-DD HH:mm"
