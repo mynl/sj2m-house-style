@@ -44,16 +44,54 @@ format:
 **Python, only for documents that run it.** The environment needs `pandas`, `matplotlib`,
 `jupyter` and `greater_tables>=8.1.0`. `aggregate>=1.6.0` is optional, and is used only for DecL
 programs and for the figures that package draws. Copy `gallery/note/style.py` beside the document;
-it puts the installed extension on `sys.path` and re-exports the kit. A setup cell is then:
+it puts the installed extension on `sys.path` and re-exports the kit, so a document imports from
+`style` and never from the extension directly.
 
-```python
+The four cells below, from a `.qmd` document, set a table with greater_tables and draw two
+figures. They build three compound Poisson books with `aggregate`; `GT` and `figure` work the same
+on any data frame and any matplotlib plot.
+
+````markdown
+```{python}
+#| label: setup
+import pandas as pd
+from aggregate import build
 from style import GT, figure, figures
-figures()                    # the house matplotlib style
+
+figures()                    # the house figure style, once per document
 # configure(target='slide')  in a deck, before figures()
+
+books = {claims: build(f'agg Book{claims} {claims} claims sev lognorm 10 cv 2 poisson')
+         for claims in (10, 100, 1000)}
 ```
 
-`GT(df)` sets a data frame as a house table in every format, and `fig, ax = figure()` opens a
-figure at the house size.
+```{python}
+#| label: tbl-moments
+#| tbl-cap: "Computed moments of three books"
+GT(pd.DataFrame({claims: {'mean': a.est_m, 'cv': a.est_cv, 'skew': a.est_skew}
+                 for claims, a in books.items()}).T.rename_axis('claims'))
+```
+
+```{python}
+#| label: fig-library
+#| fig-cap: "The book with 100 expected claims, drawn by aggregate"
+books[100].plot();
+```
+
+```{python}
+#| label: fig-distribution
+#| fig-cap: "Distribution function of the same book"
+a = books[100]
+fig, ax = figure()           # half the text width; figure('full', cols=3) for a row
+ax.plot(a.xs, a.agg_density.cumsum())
+ax.set(xlabel='loss', ylabel='probability');
+```
+````
+
+`GT(df)` publishes the table as HTML, LaTeX and plain text, and Quarto takes the one each format
+wants. `figure()` opens a figure at the house size, and a figure the library draws, such as
+`a.plot()`, is fitted to the text width because `figures()` was called. The `;` ending a plotting
+line keeps Jupyter from showing the returned object.
 
 **Update.** Pull the clone and run the same `quarto add` line again in each project. An update is
 a deliberate act in each project: a kit change reaches a project only when that project takes it.
