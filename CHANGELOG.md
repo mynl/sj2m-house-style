@@ -17,6 +17,21 @@ follows SemVer; it lives in `_extensions\house\_extension.yml`.
 - `new-writing-project -Update` reinstalls the kit in the current folder and prints the installed
   and the kit's versions. The fresh render and the commit stay manual, printed as next steps.
 
+## [1.21.0] - 2027-01-01
+
+### Added
+
+- `LICENSE`: the kit is MIT licensed. `house.csl` stays CC BY-SA 3.0, as its header and the README
+  state.
+
+### Changed
+
+- `decl.xml` is regenerated from aggregate 1.11.0, so a `decl` fence colors four more keywords:
+  `aad`, `agglimit`, `disappearing` and `franchise`. No word is removed.
+- The README is rewritten for a reader outside the author's machine, with a quick start and a
+  Python example of a table and figures.
+- The kit is public on GitHub as `mynl/sj2m-house-style`. The extension is still `house`.
+
 ## [1.20.0] - 2026-10-24
 
 ### Changed

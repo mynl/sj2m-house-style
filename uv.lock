@@ -12,7 +12,7 @@ resolution-markers = [
 
 [[package]]
 name = "aggregate"
-version = "1.6.0"
+version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "greater-tables" },
@@ -25,9 +25,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/89/ab/7ed5136e92bacd650cab3a569139d250db474be66c1cbcc7f83bdf8743e4/aggregate-1.6.0.tar.gz", hash = "sha256:1f76348f519fa789e77b722e33f1a6fe3c1c81bf2cc557316927d60275fd09bf", size = 1839405, upload-time = "2026-10-19T09:58:23.261Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7a/13/0b8944662c3dbae669d953ff866addb476936b39aef65d1437df9012586d/aggregate-1.11.0.tar.gz", hash = "sha256:40542b044ead8d1a701df34127f97742e23dd067c649d675f310d2b93cc07445", size = 1872432, upload-time = "2026-10-22T17:42:30.308Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6c/1a/d6a0668d65f33ef0b1a47e03ae266f1557653c64e6575bd80ef3090beb91/aggregate-1.6.0-py3-none-any.whl", hash = "sha256:5ffd96869d7819a3c62f010e7ae3f58e2bf6dd2654580f16cd5e28e18e236dc9", size = 1341799, upload-time = "2026-10-19T09:58:21.319Z" },
+    { url = "https://files.pythonhosted.org/packages/48/c9/0f414a7937bf60b0b789c834fc096fc24373f4a2cbfe1e3fb4db8e3ddb76/aggregate-1.11.0-py3-none-any.whl", hash = "sha256:4ae43661a26151de92d32e5f8e5ab314a73ee458588b918afa8f02734948edc3", size = 1359914, upload-time = "2026-10-22T17:42:28.66Z" },
 ]
 
 [[package]]
