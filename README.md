@@ -1,31 +1,38 @@
-# house-style
+# SJ2M house style
 
-One house style for every Quarto document under `D:\Projects`: papers, books, slide decks and notes.
-It is a Quarto extension, `house`, which each project installs into its own `_extensions\` directory
-and commits, so a project still builds from a clone with nothing outside its repository.
+One house style for Quarto documents: papers, books, slide decks and notes, so that all of them
+read as the work of one house. It is a Quarto extension, `house`, which each project installs into
+its own `_extensions` directory and commits, so a project still builds from a clone with nothing
+outside its repository.
 
-## Installing from GitHub
+The kit was made for Stephen Mildenhall's own writing, and it is published for anyone who wants the
+same look or a base for a house style of their own. The first section is enough to get a document
+rendering. The rest describes what the kit sets and how it is maintained.
 
-Most of this file is written for the author's own machine, so it cites `D:\Projects` paths and a
-shared environment drive. The extension itself depends on neither, and a reader outside that tree
-needs only this section to get a document rendering.
+## Quick start
 
-**Prerequisites.** Quarto 1.10 or later. PDF and slides also need tectonic on `PATH`; the fonts
+**Prerequisites.** Quarto 1.10 or later. PDF and slides also need tectonic on `PATH`. The fonts
 come from tectonic's bundle, which it downloads on the first render, so no font is installed by
 hand. A web page needs neither tectonic nor Python.
 
-**Install.** In the project's root, or for a standalone document with no `_quarto.yml` in the
-document's own directory, run the line below. It copies `_extensions/house/` into the project;
-commit that directory. Running the line again updates it, and a fresh render should follow, since
-Quarto's freeze cache does not notice a changed extension.
+**Install.** Clone this repository anywhere, then add the kit to a project from the clone. Run
+`quarto add` in the project's root directory, or, for a standalone document with no `_quarto.yml`,
+in the document's own directory, since Quarto looks for a standalone document's extensions there
+and nowhere else.
 
 ```
-quarto add mynl/house-style
+git clone https://github.com/mynl/sj2m-house-style
+cd <your project>
+quarto add <path to the clone>
 ```
+
+The command copies the kit to `_extensions/house/` in the project. Commit that directory with the
+project.
 
 **Use.** Name the house formats in `_quarto.yml` or in the document's front matter, in place of
-`html`, `pdf` and `beamer`. To render one format, write `quarto render --to house-pdf`; a bare
-`--to pdf` selects Quarto's base format and skips the extension.
+`html`, `pdf` and `beamer`. To render one format, name the house one: `quarto render --to
+house-pdf`. A bare `--to pdf` selects Quarto's base format, so the house block, and with it the
+kit, is skipped and the PDF renders through whatever LaTeX is on `PATH`.
 
 ```yaml
 format:
@@ -36,8 +43,8 @@ format:
 
 **Python, only for documents that run it.** The environment needs `pandas`, `matplotlib`,
 `jupyter` and `greater_tables>=8.1.0`. `aggregate>=1.6.0` is optional, and is used only for DecL
-programs and for figures that package draws. Copy `gallery/note/style.py` beside the document; it
-puts the installed extension on `sys.path` and re-exports the kit. A setup cell is then:
+programs and for the figures that package draws. Copy `gallery/note/style.py` beside the document;
+it puts the installed extension on `sys.path` and re-exports the kit. A setup cell is then:
 
 ```python
 from style import GT, figure, figures
@@ -46,24 +53,31 @@ figures()                    # the house matplotlib style
 ```
 
 `GT(df)` sets a data frame as a house table in every format, and `fig, ax = figure()` opens a
-figure at the house size. "What the house sets" below describes each piece.
+figure at the house size.
 
-**Examples.** `gallery/` holds four small working projects, an article, a two-format book, a deck
-and a standalone note, and each is a pattern to copy. Install the extension into one with
-`quarto add` before rendering it, because the installed copies are not committed there.
+**Update.** Pull the clone and run the same `quarto add` line again in each project. An update is
+a deliberate act in each project: a kit change reaches a project only when that project takes it.
+**After an update, render fresh.** The freeze cache keys on a document's source, not on the
+extension, so frozen output keeps the old look until it is discarded.
 
-**What to skip.** The scripts in `tools/`, and the sections "Starting a new note", "Checking the
-tree", "Regenerating decl.xml" and "Updating", assume the author's directory layout and are not
-needed to use the style. A bibliography is the project's own: set `bibliography:` as usual, and
-the house citation style applies by itself. `house.csl` is licensed CC BY-SA 3.0, as its Springer
-source is.
+### Installing straight from GitHub
+
+Quarto can also fetch the kit without a clone, and two things then differ. Quarto looks for a
+branch called `main` unless one is named, and this repository's branch is `master`, so the branch
+is part of the command. Quarto also files an extension fetched from GitHub under its owner, so the
+kit lands in `_extensions/mynl/house/`, and the path in `style.py` needs `mynl` added to match.
+The format names are unchanged.
+
+```
+quarto add mynl/sj2m-house-style@master
+```
 
 ## What the house sets
 
 The extension contributes three formats, `house-pdf`, `house-html` and `house-beamer`. Each setting
 below is a default, and a project or document can override any of them. A fourth, `house-latex`,
 writes the LaTeX a `house-pdf` render compiles without compiling it, for chasing a LaTeX error in a
-book, which cannot keep its `.tex`; add it through a profile, as the books' `-Latex` switch does.
+book, which cannot keep its `.tex`; add it through a profile.
 
 - **Page.** A4, 11pt, 2.5cm margins, one sided: a text block 16.0cm (455pt) wide. Articles use
   `scrartcl`, the default; a book sets `documentclass: scrreprt` in its `_quarto.yml`. Figures and
@@ -78,7 +92,8 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
 - **Citations.** `house.csl`, author-date in the Springer form the Journal of Risk and Uncertainty
   uses. The kit owns it outright, so a render needs no network, and house changes to the citation
   style are made there. A project overrides it with its own `csl:`. In PDF and on slides a
-  citation links to its entry in the references; in PDF it takes the blue of internal links.
+  citation links to its entry in the references; in PDF it takes the blue of internal links. The
+  bibliography is the project's own, set with `bibliography:` as usual.
 - **Code.** `house.theme` colors every language in the aggregate Loss Lab palette. In PDF, code and
   printed output are set at `\codesize` (`\footnotesize` in documents) and long lines break.
 - **DecL.** A ```` ```decl ```` fence is colored as the aggregate Loss Lab colors it, by `decl.xml`.
@@ -121,12 +136,44 @@ from its own location, and imports the kit; the gallery's `style.py` is the patt
 chapters sit in subdirectories derives the root from `QUARTO_PROJECT_ROOT`, which Quarto sets for the
 kernel.
 
-## Regenerating decl.xml
+## Overriding
+
+A setting in a project's `_quarto.yml`, in a profile, or in a document's front matter beats the
+house. A journal's demands (12pt, double spacing, its own CSL file) go in a submission profile,
+`_quarto-submission.yml`, rendered with `quarto render --profile submission`; the gallery article
+has one.
+
+Two traps are worth knowing. Font option lists such as `mainfontoptions` merge with the kit's
+rather than replace them, so an override names every key the kit names. Under `house-beamer` a
+top-level `header-includes` never reaches the LaTeX, so extra preamble goes in `include-in-header`
+inside the format block.
+
+## The gallery
+
+`gallery/` holds four sample projects: an article, a two-format book, a slide deck, and a standalone
+note. They are the kit's acceptance test, and each is a pattern to copy. `tools/render-gallery.ps1`
+installs the working kit into each with `quarto add` and renders it; the installed copies and the
+output are gitignored.
+
+The note renders anywhere once the kit is installed in it. The article, the book and the deck use
+`aggregate`, and they cite two references from the author's bibliography by an absolute path that
+exists only on the author's machine. To render one elsewhere, point `bibliography:` in its
+`_quarto.yml` at a file of your own; the two citations then print unresolved.
+
+## Maintaining the kit
+
+This section is for someone changing the kit, or keeping a fork of it. The scripts in `tools/` are
+PowerShell 7 and derive every path from their own location. They assume the layout the author
+uses: the kit's checkout sits in a directory, called the tree below, that also holds the writing
+projects, and every project's `.venv` is a symbolic link into one shared environment root, found
+from the kit's own `.venv` link.
+
+### Regenerating decl.xml
 
 `decl.xml` is generated, never edited. Its words come from the installed `aggregate`
-(`aggregate.decl_words`), the same list aLL reads: distortion names are atoms, and every other DecL
-word is a keyword. When aggregate gains a DecL word, upgrade it here, regenerate, check, and bump the
-kit:
+(`aggregate.decl_words`), the same list the aggregate Loss Lab uses: distortion names are atoms,
+and every other DecL word is a keyword. When aggregate gains a DecL word, upgrade it here,
+regenerate and check:
 
 ```powershell
 uv lock --upgrade-package aggregate --refresh; uv sync   # pull the newest aggregate from PyPI
@@ -134,55 +181,22 @@ uv run python tools\gen_decl_xml.py                      # rewrite _extensions\h
 uv run python tools\check_decl_xml.py                    # confirm it matches; exits 1 if not
 ```
 
-## Updating
+### Releasing a change
 
-To update the kit for changes in installed packages, run the three steps above to
-regenerate the decl.xml. Then
+The version is single-sourced in `_extensions/house/_extension.yml`, and every installed copy
+carries it. Each change to the look bumps the minor version, and `CHANGELOG.md` records what
+changed.
 
-1. Bump version: in _extensions\house\_extension.yml, which is the only place the version is kept.
-2. Add a CHANGELOG entry listing the words added and removed.
+1. Bump the version in `_extensions/house/_extension.yml`.
+2. Add a CHANGELOG entry; after a `decl.xml` update, list the words added and removed.
 3. Commit and push.
-4. Refresh documents that use it with `quarto add D:\Projects\house-style` in each project folder.
+4. Refresh each document that uses the kit with `quarto add <path to the kit>` in its project
+   folder, and render it fresh.
 
-## Using it in a project
+### Starting a new note
 
-Install or update the kit from the project's root directory, or, for a standalone note with no
-`_quarto.yml`, from the note's own directory, since Quarto looks for a standalone document's
-extensions there and nowhere else:
-
-```powershell
-quarto add D:\Projects\house-style
-```
-
-Then name the house formats in `_quarto.yml` or the front matter:
-
-```yaml
-format:
-  house-pdf: default
-  house-html: default
-```
-
-To render one format, name the house one: `quarto render --to house-pdf`. A bare `--to pdf`
-selects Quarto's base format, so the house block, and with it the kit, is skipped and the PDF
-renders through whatever LaTeX is on `PATH`.
-
-Commit the installed `_extensions\house\` with the project. Updating is the same command, run
-deliberately in each project: a kit change reaches a project only when that project takes it.
-`new-writing-project -Update`, run in the same folder, does the same as the `quarto add` line and
-prints the installed and the kit's versions. **After an update, render fresh.** The freeze cache
-keys on a document's source, not on the extension, so frozen output keeps the old look until it is
-discarded.
-
-### Overriding
-
-A setting in a project's `_quarto.yml`, in a profile, or in a document's front matter beats the
-house. A journal's demands go in a submission profile, `_quarto-submission.yml`, rendered with
-`quarto render --profile submission`.
-
-## Starting a new note
-
-`tools\new-writing-project.ps1`, called as `new-writing-project` through a one-line function in the
-PowerShell profile, sets up a standalone note as the tree rules describe:
+`tools/new-writing-project.ps1` sets up a standalone note in the tree. The author calls it as
+`new-writing-project`, through a one-line function in the PowerShell profile:
 
 ```powershell
 new-writing-project notes\tail-dependence
@@ -190,11 +204,12 @@ new-writing-project notes\tail-dependence
 
 It creates the folder, installs the kit, and writes a starter document, `tail-dependence.qmd`, with
 the date stamp (`_stamp.yml` and `render.ps1`), `style.py`, `pyproject.toml` with `.python-version`,
-a `.gitignore` carrying the data firewall, and a `CLAUDE.md` stub. It builds the environment in the
-shared environment root, `V:\uv\venvs\tail-dependence`, links it as `.venv`, imports `style` and
-`aggregate` through the link as a smoke test, and makes the first commit in a new git repository.
-`-Python` sets the version (default 3.14) and `-VenvName` the environment's name (default the
-folder's). It makes notes only; an article, a book or a deck is still set up by hand.
+a `.gitignore` that keeps data files out of the repository, and a `CLAUDE.md` stub. It builds the
+environment in the shared environment root, links it as `.venv`, imports `style` and `aggregate`
+through the link as a smoke test, and makes the first commit in a new git repository. `-Python`
+sets the version (default 3.14) and `-VenvName` the environment's name (default the folder's).
+`-Update`, run in an existing project, reinstalls the kit and prints the installed and the kit's
+versions. The script makes notes only; an article, a book or a deck is still set up by hand.
 
 Every check runs before anything is created. The script refuses a folder that exists, whose parent
 does not, that lies outside the tree, or inside a Quarto project or a git repository, and an
@@ -202,27 +217,25 @@ environment name already taken. `-DryRun` runs the checks and prints every step,
 With no arguments the script prints a short help; `Get-Help tools\new-writing-project.ps1 -Full`
 shows the long one.
 
-## The gallery
+The starter files come from `tools/templates/new-writing-project/` and are written for the author:
+the starter document cites the author's bibliography by absolute path. Edit the templates before
+using the script elsewhere.
 
-`gallery\` holds four sample projects: an article, a two-format book, a slide deck, and a standalone
-note. They are the kit's acceptance test. `tools\render-gallery.ps1` installs the working kit into
-each with `quarto add` and renders it; the installed copies and the output are gitignored.
+### Checking the tree
 
-## Checking the tree
-
-`tools\check-house.ps1` is read only. It lists every Quarto project and standalone note in the tree,
+`tools/check-house.ps1` is read only. It lists every Quarto project and standalone note in the tree,
 with its installed house version against the kit's, and flags any `.venv` that is not a link into
-the shared environment root. It also reports any live reference to a retired preamble
-(`prefob*.tex`, `agg-beamer.tex`, `beamer-style.tex`) or a leftover `\PY` macro block. It does not
-enter `Websites\`, `KOG-blog\`, `sell-sheet\`, `art-manufacturing\`, `Hacks\` or `DOOB-setup\`, and
-it exits 1 while anything is outstanding.
+the shared environment root. It also reports any live reference to a preamble the kit replaced
+(`prefob*.tex`, `agg-beamer.tex`, `beamer-style.tex`) or a leftover `\PY` macro block. It skips a
+fixed list of the author's directories that the house does not govern, set in `$outOfScope` near
+the top of the script, and it exits 1 while anything is outstanding.
 
-## Prerequisites
+### Prerequisites
 
 Quarto 1.10 or later, tectonic, uv, and PowerShell 7. `uv sync` builds the Python environment the
 gallery and the tools run in.
 
-## Versions
+## License
 
-The version is single-sourced in `_extensions\house\_extension.yml`. Each change to the look bumps
-the minor version, and `CHANGELOG.md` records what changed.
+MIT, in `LICENSE`, with one exception: `_extensions/house/house.csl` is licensed CC BY-SA 3.0, as
+the Springer citation style it is taken from is. The credit that license requires is in the file.
