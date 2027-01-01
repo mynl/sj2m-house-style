@@ -4,6 +4,60 @@ One house style for every Quarto document under `D:\Projects`: papers, books, sl
 It is a Quarto extension, `house`, which each project installs into its own `_extensions\` directory
 and commits, so a project still builds from a clone with nothing outside its repository.
 
+## Installing from GitHub
+
+Most of this file is written for the author's own machine, so it cites `D:\Projects` paths and a
+shared environment drive. The extension itself depends on neither, and a reader outside that tree
+needs only this section to get a document rendering.
+
+**Prerequisites.** Quarto 1.10 or later. PDF and slides also need tectonic on `PATH`; the fonts
+come from tectonic's bundle, which it downloads on the first render, so no font is installed by
+hand. A web page needs neither tectonic nor Python.
+
+**Install.** In the project's root, or for a standalone document with no `_quarto.yml` in the
+document's own directory, run the line below. It copies `_extensions/house/` into the project;
+commit that directory. Running the line again updates it, and a fresh render should follow, since
+Quarto's freeze cache does not notice a changed extension.
+
+```
+quarto add mynl/house-style
+```
+
+**Use.** Name the house formats in `_quarto.yml` or in the document's front matter, in place of
+`html`, `pdf` and `beamer`. To render one format, write `quarto render --to house-pdf`; a bare
+`--to pdf` selects Quarto's base format and skips the extension.
+
+```yaml
+format:
+  house-html: default
+  house-pdf: default
+  # house-beamer: default    for a slide deck
+```
+
+**Python, only for documents that run it.** The environment needs `pandas`, `matplotlib`,
+`jupyter` and `greater_tables>=8.1.0`. `aggregate>=1.6.0` is optional, and is used only for DecL
+programs and for figures that package draws. Copy `gallery/note/style.py` beside the document; it
+puts the installed extension on `sys.path` and re-exports the kit. A setup cell is then:
+
+```python
+from style import GT, figure, figures
+figures()                    # the house matplotlib style
+# configure(target='slide')  in a deck, before figures()
+```
+
+`GT(df)` sets a data frame as a house table in every format, and `fig, ax = figure()` opens a
+figure at the house size. "What the house sets" below describes each piece.
+
+**Examples.** `gallery/` holds four small working projects, an article, a two-format book, a deck
+and a standalone note, and each is a pattern to copy. Install the extension into one with
+`quarto add` before rendering it, because the installed copies are not committed there.
+
+**What to skip.** The scripts in `tools/`, and the sections "Starting a new note", "Checking the
+tree", "Regenerating decl.xml" and "Updating", assume the author's directory layout and are not
+needed to use the style. A bibliography is the project's own: set `bibliography:` as usual, and
+the house citation style applies by itself. `house.csl` is licensed CC BY-SA 3.0, as its Springer
+source is.
+
 ## What the house sets
 
 The extension contributes three formats, `house-pdf`, `house-html` and `house-beamer`. Each setting
@@ -33,7 +87,7 @@ book, which cannot keep its `.tex`; add it through a profile, as the books' `-La
 - **Tables.** `GT` is `greater_tables.GT` with the house style. It publishes HTML, LaTeX and plain
   text, and Quarto takes the right one for each format. The width budget is the text width, set by
   `configure(target=...)`, and column widths are measured in STIX Two, which needs greater_tables
-  7.2.0 or later. Integer-valued floats print as integers, and error columns print in
+  8.1.0 or later. Integer-valued floats print as integers, and error columns print in
   scientific notation. `receipt` formats a mixed-type audit record. Frames that `qd` prints stay as
   text. Pipe tables get bold headers in PDF.
 - **Figures.** `figures()` applies `house.mplstyle`, with figure text in STIXGeneral and stix
@@ -75,10 +129,20 @@ word is a keyword. When aggregate gains a DecL word, upgrade it here, regenerate
 kit:
 
 ```powershell
-uv lock --upgrade-package aggregate --refresh; uv sync
-uv run python tools\gen_decl_xml.py
-uv run python tools\check_decl_xml.py
+uv lock --upgrade-package aggregate --refresh; uv sync   # pull the newest aggregate from PyPI
+uv run python tools\gen_decl_xml.py                      # rewrite _extensions\house\decl.xml
+uv run python tools\check_decl_xml.py                    # confirm it matches; exits 1 if not
 ```
+
+## Updating
+
+To update the kit for changes in installed packages, run the three steps above to
+regenerate the decl.xml. Then
+
+1. Bump version: in _extensions\house\_extension.yml, which is the only place the version is kept.
+2. Add a CHANGELOG entry listing the words added and removed.
+3. Commit and push.
+4. Refresh documents that use it with `quarto add D:\Projects\house-style` in each project folder.
 
 ## Using it in a project
 
